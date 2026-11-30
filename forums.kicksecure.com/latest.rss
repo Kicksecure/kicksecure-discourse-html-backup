@@ -5,8 +5,75 @@
     <link>https://forums.kicksecure.com/latest</link>
     <description>Latest topics</description>
     
-      <lastBuildDate>Tue, 24 Nov 2026 07:27:03 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 29 Nov 2026 05:30:10 +0000</lastBuildDate>
       <atom:link href="https://forums.kicksecure.com/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Feature request: prevent fake third party signing key</title>
+          <dc:creator><![CDATA[emmaemma]]></dc:creator>
+          <category>Development</category>
+          <description><![CDATA[
+            <h1><a name="p-5762-purpose-of-feature-reduce-attack-surface-from-ca-adversary-1" class="anchor" href="https://forums.kicksecure.com#p-5762-purpose-of-feature-reduce-attack-surface-from-ca-adversary-1" aria-label="Heading link"></a>purpose of feature: reduce attack surface from CA adversary</h1>
+<h4><a name="p-5762-adversary-can-2" class="anchor" href="https://forums.kicksecure.com#p-5762-adversary-can-2" aria-label="Heading link"></a>adversary can:</h4>
+<ul>
+<li>make CA cert</li>
+<li>fingerprint computer</li>
+<li>fake some HTTPS website</li>
+<li>show fake signing key only when accessed by a fingerprint</li>
+</ul>
+<h4><a name="p-5762-adversary-include-3" class="anchor" href="https://forums.kicksecure.com#p-5762-adversary-include-3" aria-label="Heading link"></a>adversary include:</h4>
+<ul>
+<li>CA authority + private fingerprinting business</li>
+<li>cloudflare</li>
+<li>nation state</li>
+</ul>
+<h4><a name="p-5762-adversary-goal-4" class="anchor" href="https://forums.kicksecure.com#p-5762-adversary-goal-4" aria-label="Heading link"></a>adversary goal:</h4>
+<ul>
+<li>target user with specific fingerprint</li>
+<li>convince user to trust fake signing key</li>
+<li>convince user to install malware</li>
+</ul>
+<h4><a name="p-5762-if-i-want-to-install-software-like-simplex-i-will-5" class="anchor" href="https://forums.kicksecure.com#p-5762-if-i-want-to-install-software-like-simplex-i-will-5" aria-label="Heading link"></a>if I want to install software like simplex I will:</h4>
+<ul>
+<li>go to their website and check their signing key: vulnerable because fake CA</li>
+<li>check against different website: also vulnerable</li>
+<li>check against keyserver to see if key revoked: also vulnerable</li>
+<li>see if other report inconsistent key: vulnerable because fingerprinting</li>
+</ul>
+<h4><a name="p-5762-fix-and-downside-6" class="anchor" href="https://forums.kicksecure.com#p-5762-fix-and-downside-6" aria-label="Heading link"></a>fix and downside</h4>
+<ol>
+<li>check key with different device: correlation of different fingerprint</li>
+<li>ask online friend to report the signing key: friend cannot be trusted</li>
+<li>ask on forum to report the signing key: also cannot be trusted</li>
+<li>ask real life friend to report the signing key: raise suspicion, time consuming</li>
+<li>get simplex onion address: only shifted the trust of the key to trust of the onion address</li>
+<li>audit and local build: time consuming to audit every time, not enough skill</li>
+</ol>
+<p>no personal fix seem good, so I propose one of the new feature that fix the problem:</p>
+<ol>
+<li>Patrick Schleizer sign popular software signing key
+<ul>
+<li>downside: more work for Schleizer</li>
+</ul>
+</li>
+<li>kicksecure repo include popular software signing key
+<ul>
+<li>upside: consistent practice with debian extrepo package</li>
+<li>upside: maintainable</li>
+<li>downside: mislead user to not verify the key independently</li>
+</ul>
+</li>
+</ol>
+            <p><small>4 posts - 2 participants</small></p>
+            <p><a href="https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887">Read full topic</a></p>
+          ]]></description>
+          <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887</link>
+          <pubDate>Sun, 29 Nov 2026 05:30:10 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">forums.kicksecure.com-topic-1887</guid>
+          <source url="https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887.rss">Feature request: prevent fake third party signing key</source>
+        </item>
         <item>
           <title>Mullvad (and Tor) Browser default resolution makes you uniquely identifiable across VMs</title>
           <dc:creator><![CDATA[faresoes]]></dc:creator>
@@ -1195,82 +1262,6 @@ tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty1.service</p>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">forums.kicksecure.com-topic-1840</guid>
           <source url="https://forums.kicksecure.com/t/failed-to-start-systemd-fsck-root-service/1840.rss">“Failed to start systemd-fsck-root.service”</source>
-        </item>
-        <item>
-          <title>Bootloader/SquashFS Security Questions?</title>
-          <dc:creator><![CDATA[desi_fubu]]></dc:creator>
-          <category>Support</category>
-          <description><![CDATA[
-            <p><em>So before I begin I apologize if I’m mixing different things up here.</em></p>
-<ol>
-<li>
-<p>Besides setting a GRUB password is there anything else that can protect the bootloader?</p>
-</li>
-<li>
-<p>What can be used to protect the integrity of the SquashFS or detect any malicious changes to it? GrapheneOS has “Auditor” options (auditee, auditor, remote verification). Any equivalent here worth deploying?</p>
-</li>
-</ol>
-<p>Besides Sovereign Boot and Secure Boot has anything like DM-Verity or Integrity Measurement Architecture (IMA) been discussed?</p>
-<hr>
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.redhat.com/en/blog/how-use-linux-kernels-integrity-measurement-architecture">
-  <header class="source">
-      <img src="https://www.redhat.com/favicon.ico" class="site-icon" alt="" width="48" height="48">
-
-      <a href="https://www.redhat.com/en/blog/how-use-linux-kernels-integrity-measurement-architecture" target="_blank" rel="noopener nofollow ugc">redhat.com</a>
-  </header>
-
-  <article class="onebox-body">
-    <div class="aspect-image" style="--aspect-ratio:690/362;"><img src="https://www.redhat.com/themes/custom/rhdc/img/red-hat-social-share.jpg" class="thumbnail" alt="" width="690" height="362"></div>
-
-<h3><a href="https://www.redhat.com/en/blog/how-use-linux-kernels-integrity-measurement-architecture" target="_blank" rel="noopener nofollow ugc">How to use the Linux kernel's Integrity Measurement Architecture</a></h3>
-
-  <p>The Linux IMA (Integrity Measurement Architecture) subsystem introduces hooks within the Linux kernel to support creating and collecting hashes of files when opened, before their contents are accessed for read or execute. The IMA measurement...</p>
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://docs.clip-os.org/clipos/boot_integrity.html">
-  <header class="source">
-      <img src="https://docs.clip-os.org/_static/favicon.ico" class="site-icon" alt="" width="100" height="100">
-
-      <a href="https://docs.clip-os.org/clipos/boot_integrity.html" target="_blank" rel="noopener nofollow ugc">docs.clip-os.org</a>
-  </header>
-
-  <article class="onebox-body">
-    
-
-<h3><a href="https://docs.clip-os.org/clipos/boot_integrity.html" target="_blank" rel="noopener nofollow ugc">Boot chain and integrity guarantees — CLIP OS 5.0.0_beta3 documentation</a></h3>
-
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-            <p><small>5 posts - 3 participants</small></p>
-            <p><a href="https://forums.kicksecure.com/t/bootloader-squashfs-security-questions/1839">Read full topic</a></p>
-          ]]></description>
-          <link>https://forums.kicksecure.com/t/bootloader-squashfs-security-questions/1839</link>
-          <pubDate>Wed, 26 Aug 2026 15:44:45 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">forums.kicksecure.com-topic-1839</guid>
-          <source url="https://forums.kicksecure.com/t/bootloader-squashfs-security-questions/1839.rss">Bootloader/SquashFS Security Questions?</source>
         </item>
   </channel>
 </rss>

@@ -5,8 +5,75 @@
     <link>https://forums.kicksecure.com/c/development/7</link>
     <description>Topics in the &#39;Development&#39; category Development of Kicksecure software and source code. &lt;a href=&quot;https://www.kicksecure.com/wiki/Development_Discussion_Policy&quot;&gt;Development Discussion Policy&lt;/a&gt; and &lt;a href=&quot;https://www.kicksecure.com/wiki/First_Time_Source_Code_Contributor_Policy&quot;&gt;First-Time Source Code Contributor Policy&lt;/a&gt; apply.</description>
     
-      <lastBuildDate>Fri, 21 Aug 2026 18:01:09 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 29 Nov 2026 05:30:10 +0000</lastBuildDate>
       <atom:link href="https://forums.kicksecure.com/c/development/7.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Feature request: prevent fake third party signing key</title>
+          <dc:creator><![CDATA[emmaemma]]></dc:creator>
+          <category>Development</category>
+          <description><![CDATA[
+            <h1><a name="p-5762-purpose-of-feature-reduce-attack-surface-from-ca-adversary-1" class="anchor" href="https://forums.kicksecure.com#p-5762-purpose-of-feature-reduce-attack-surface-from-ca-adversary-1" aria-label="Heading link"></a>purpose of feature: reduce attack surface from CA adversary</h1>
+<h4><a name="p-5762-adversary-can-2" class="anchor" href="https://forums.kicksecure.com#p-5762-adversary-can-2" aria-label="Heading link"></a>adversary can:</h4>
+<ul>
+<li>make CA cert</li>
+<li>fingerprint computer</li>
+<li>fake some HTTPS website</li>
+<li>show fake signing key only when accessed by a fingerprint</li>
+</ul>
+<h4><a name="p-5762-adversary-include-3" class="anchor" href="https://forums.kicksecure.com#p-5762-adversary-include-3" aria-label="Heading link"></a>adversary include:</h4>
+<ul>
+<li>CA authority + private fingerprinting business</li>
+<li>cloudflare</li>
+<li>nation state</li>
+</ul>
+<h4><a name="p-5762-adversary-goal-4" class="anchor" href="https://forums.kicksecure.com#p-5762-adversary-goal-4" aria-label="Heading link"></a>adversary goal:</h4>
+<ul>
+<li>target user with specific fingerprint</li>
+<li>convince user to trust fake signing key</li>
+<li>convince user to install malware</li>
+</ul>
+<h4><a name="p-5762-if-i-want-to-install-software-like-simplex-i-will-5" class="anchor" href="https://forums.kicksecure.com#p-5762-if-i-want-to-install-software-like-simplex-i-will-5" aria-label="Heading link"></a>if I want to install software like simplex I will:</h4>
+<ul>
+<li>go to their website and check their signing key: vulnerable because fake CA</li>
+<li>check against different website: also vulnerable</li>
+<li>check against keyserver to see if key revoked: also vulnerable</li>
+<li>see if other report inconsistent key: vulnerable because fingerprinting</li>
+</ul>
+<h4><a name="p-5762-fix-and-downside-6" class="anchor" href="https://forums.kicksecure.com#p-5762-fix-and-downside-6" aria-label="Heading link"></a>fix and downside</h4>
+<ol>
+<li>check key with different device: correlation of different fingerprint</li>
+<li>ask online friend to report the signing key: friend cannot be trusted</li>
+<li>ask on forum to report the signing key: also cannot be trusted</li>
+<li>ask real life friend to report the signing key: raise suspicion, time consuming</li>
+<li>get simplex onion address: only shifted the trust of the key to trust of the onion address</li>
+<li>audit and local build: time consuming to audit every time, not enough skill</li>
+</ol>
+<p>no personal fix seem good, so I propose one of the new feature that fix the problem:</p>
+<ol>
+<li>Patrick Schleizer sign popular software signing key
+<ul>
+<li>downside: more work for Schleizer</li>
+</ul>
+</li>
+<li>kicksecure repo include popular software signing key
+<ul>
+<li>upside: consistent practice with debian extrepo package</li>
+<li>upside: maintainable</li>
+<li>downside: mislead user to not verify the key independently</li>
+</ul>
+</li>
+</ol>
+            <p><small>4 posts - 2 participants</small></p>
+            <p><a href="https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887">Read full topic</a></p>
+          ]]></description>
+          <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887</link>
+          <pubDate>Sun, 29 Nov 2026 05:30:10 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">forums.kicksecure.com-topic-1887</guid>
+          <source url="https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887.rss">Feature request: prevent fake third party signing key</source>
+        </item>
         <item>
           <title>Start a service if not running live mode</title>
           <dc:creator><![CDATA[spartack]]></dc:creator>
@@ -1433,67 +1500,6 @@ Sorry for my grammar, English is not my native language.</p>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">forums.kicksecure.com-topic-1370</guid>
           <source url="https://forums.kicksecure.com/t/load-kicksecure-into-ram/1370.rss">Load Kicksecure into RAM</source>
-        </item>
-        <item>
-          <title>`sudo sgdisk -v /dev/sda` - `Caution: Partition 3 doesn&#39;t end on a 2048-sector boundary. This may result in problems with some disk encryption tools.`</title>
-          <dc:creator><![CDATA[Patrick]]></dc:creator>
-          <category>Development</category>
-          <description><![CDATA[
-            <p>Minor issue.</p>
-<pre><code>sudo sgdisk -v /dev/sda
-</code></pre>
-<pre><code class="lang-auto">Caution: Partition 3 doesn't end on a 2048-sector boundary. This may
-result in problems with some disk encryption tools.
-
-No problems found. 2021 free sectors (1010.5 KiB) available in 2
-segments, the largest of which is 2014 (1007.0 KiB) in size.
-</code></pre>
-<p>Scary warning but no actual issue.</p>
-<p>Quote <a class="mention" href="https://forums.kicksecure.com/u/arraybolt3">@arraybolt3</a></p>
-<blockquote>
-<ul>
-<li>Aaron: May be difficult to fix. grml-debootstrap uses parted for partition creation, and according to parted, partition 3 is optimally aligned. I find it somewhat unlikely grml-debootstrap would want to port to sgdisk.
-<ul>
-<li>Sent an email to the GPT fdisk mailing list to see if there’s a good way to fix the discrepancy between the behavior of GPT fdisk and Parted.</li>
-</ul>
-</li>
-</ul>
-</blockquote>
-<aside class="onebox allowlistedgeneric" data-onebox-src="https://sourceforge.net/p/gptfdisk/mailman/message/59257231/">
-  <header class="source">
-      <img src="https://a.fsdn.com/con/img/sandiego/logo-180x180.png" class="site-icon" alt="" width="180" height="180">
-
-      <a href="https://sourceforge.net/p/gptfdisk/mailman/message/59257231/" target="_blank" rel="noopener">sourceforge.net</a>
-  </header>
-
-  <article class="onebox-body">
-    
-
-<h3><a href="https://sourceforge.net/p/gptfdisk/mailman/message/59257231/" target="_blank" rel="noopener">[Gptfdisk-general] Partition end sector alignment concerns with
- partition...</a></h3>
-
-
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://forums.kicksecure.com/t/sudo-sgdisk-v-dev-sda-caution-partition-3-doesnt-end-on-a-2048-sector-boundary-this-may-result-in-problems-with-some-disk-encryption-tools/1363">Read full topic</a></p>
-          ]]></description>
-          <link>https://forums.kicksecure.com/t/sudo-sgdisk-v-dev-sda-caution-partition-3-doesnt-end-on-a-2048-sector-boundary-this-may-result-in-problems-with-some-disk-encryption-tools/1363</link>
-          <pubDate>Fri, 14 Nov 2025 06:52:55 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">forums.kicksecure.com-topic-1363</guid>
-          <source url="https://forums.kicksecure.com/t/sudo-sgdisk-v-dev-sda-caution-partition-3-doesnt-end-on-a-2048-sector-boundary-this-may-result-in-problems-with-some-disk-encryption-tools/1363.rss">`sudo sgdisk -v /dev/sda` - `Caution: Partition 3 doesn&#39;t end on a 2048-sector boundary. This may result in problems with some disk encryption tools.`</source>
         </item>
   </channel>
 </rss>
