@@ -1,0 +1,1289 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:discourse="http://www.discourse.org/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Kicksecure Forums - Latest posts</title>
+    <link>https://forums.kicksecure.com</link>
+    <description>Latest posts</description>
+      <item>
+        <title>Feature request: prevent fake third party signing key</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>That makes more sense to me, but I’m unsure this is the right project for this kind of feature. We work to provide a hardened Debian derivative, and go to great lengths to make sure the OS itself is resistant to attacks, but we generally shy away from doing extra “stuff” to harden individual third-party apps. Quoting from the <a href="https://github.com/Kicksecure/security-misc">security-misc README</a>:</p>
+<blockquote>
+<p>Before sending pull requests to harden arbitrary applications, please note the scope of security-misc is limited to default installed applications in Kicksecure and Whonix. This includes:</p>
+<ul>
+<li>VLC Media Player, KeePassXC</li>
+<li>Debian Specific System Components (APT, DPKG)</li>
+<li>System Services (NetworkManager IPv6 privacy options, MAC address randomization)</li>
+<li>Actually used development utilities such as git.</li>
+</ul>
+<p>It will not be possible to review and merge “1500” settings profiles for arbitrary applications outside of this context.</p>
+</blockquote>
+<p>Including keys for arbitrary third-party applications is in this category I would argue. What applications should we offer keys for? What applications should we not offer keys for? What if someone wants a new key included that we (for whatever reason, legal, practical, trust-related, etc.) don’t want to add? What happens when upstream changes keys? Should a trusted developer spend a day fetching the same key from as many possible sources over as many possible networks and anonymizing proxies as possible to make sure the key is the same everywhere, every time upstream rotates keys? (We’re not in a much better spot than you are when it comes to fetching the keys.) Will people come to depend on these keys and then be frustrated if we decide to stop maintaining them? How many people will even use them if we do start doing this?</p>
+<p>This is a maintenance nightmare for the same reason it’s non-trivial for you to fetch the key yourself. We have to keep the project’s scope maintainable if the project is going to remain healthy.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887#post_4</link>
+        <pubDate>Sun, 29 Nov 2026 20:42:56 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5766</guid>
+      </item>
+      <item>
+        <title>Feature request: prevent fake third party signing key</title>
+        <dc:creator><![CDATA[@emmaemma]]></dc:creator>
+        <description><![CDATA[ <p>Apologize for overstating the adversary, just want to show my point. I imagine an adversary who obtain the private key of a CA like eMudhra, and has some computational resource. Not something only nation state can do.</p>
+<p>Debian and Fedora are already doing what I suggested. Debian package extrepo contain the signing key of for example Fedora, Signal, Tor, Matrix and Kicksecure. Fedora package distribution-gpg-keys contain the signing key of Debian, Mullvad and Qubes. The key of Patrick is also signed by Debian developer Jan Dittberner, key in every Debian computer.</p>
+<p>To impersonate Patrick, said adversary will need to impersonate the Debian website, and compromise every public and private Debian computer I have access to. I can verify Patrick’s key with reasonable confidence quickly. If Patrick’s key is not in the Debian repo, I will need to rely on corroboration. To impersonate Qubes-Whonix, they will also need to impersonate the Fedora website and all Fedora computer I have access to. Not my threat model.</p>
+<p>If I want to install simplex now, I will need to corroborate different website. But if their key is in the Kicksecure repo, I will only need to trust my distro Kicksecure and trust Kicksecure to verify simplex’s key. Importantly, I assume I am incompetent and make mistake, so I do not want to verify it myself if I do not have to.</p>
+<p>It is true that I have to bootstrap trust in one key. It is not true that I have to bootstrap trust in two keys. To bootstrap trust in one key is better than two, right?</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887#post_3</link>
+        <pubDate>Sun, 29 Nov 2026 20:29:57 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5765</guid>
+      </item>
+      <item>
+        <title>Feature request: prevent fake third party signing key</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>And if said adversary performs this attack before you download Kicksecure, then what? Doesn’t that leave you stuck in the same situation as described?</p>
+<p>Qubes OS recommends getting around this problem <a href="https://doc.qubes-os.org/en/latest/project-security/verifying-signatures.html">like so</a>:</p>
+<blockquote>
+<ol>
+<li>Check the fingerprint on various websites (e.g., <a href="https://groups.google.com/g/qubes-devel/c/RqR9WPxICwg/m/kaQwknZPDHkJ">mailing lists</a>, <a href="https://forum.qubes-os.org/t/1441/9">discussion forums</a>, <a href="https://x.com/rootkovska/status/496976187491876864">social</a> <a href="https://www.reddit.com/r/Qubes/comments/5bme9n/fingerprint_verification/">media</a>, <a href="https://andrewdavidwong.com/fingerprints.txt">personal websites</a>).</li>
+<li>Check against PDFs, photographs, and videos in which the fingerprint appears (e.g., <a href="https://hyperelliptic.org/PSC/slides/psc2015_qubesos.pdf">slides from a talk</a>, on a <a href="https://x.com/legind/status/813847907858337793/photo/2">T-shirt</a>, or in the <a href="https://youtu.be/S0TVw7U3MkE?t=2563">recording of a presentation</a>).</li>
+<li>Ask people to post the fingerprint on various mailing lists, forums, and chat rooms.</li>
+<li>Download old Qubes ISOs from different sources and check the included Qubes Master Signing Key.</li>
+<li>Repeat the above over Tor.</li>
+<li>Repeat the above over various VPNs and proxy servers.</li>
+<li>Repeat the above on different networks (work, school, internet cafe, etc.).</li>
+<li>Text, email, call, video chat, snail mail, or meet up with people you know to confirm the fingerprint.</li>
+<li>Repeat the above from different computers and devices.</li>
+</ol>
+</blockquote>
+<p>How far you take this depends on your level of paranoia and what you have access to. You have to bootstrap trust in a key somehow, and there isn’t an absolutely perfect way of doing this other than going to someone you know has the key in person and asking them for it, so strength in independent sources corroborating each other is probably the best you can do.</p>
+<p>If you’re an extremely high profile target who is up against an adversary who can forge HTTPS certs, intercept all web traffic across all connections you use, modify all encoded forms of a PGP key fingerprint (including “in a JPG of a t-shirt with the key printed on it”) on the fly as you load web pages, and either defeat Tor, prevent you from connecting to Tor, or infect your Tor client as you try to connect, and this adversary targets you before you get something like Qubes installed, I’m sorry to say the adversary is probably going to win. (Such an adversary is probably going to win even if you get Qubes installed first since they can almost certainly ask a powerful not-publicly-known LLM to find them some zero-days that they can throw at you too.)</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887#post_2</link>
+        <pubDate>Sun, 29 Nov 2026 16:16:47 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5764</guid>
+      </item>
+      <item>
+        <title>Feature request: prevent fake third party signing key</title>
+        <dc:creator><![CDATA[@emmaemma]]></dc:creator>
+        <description><![CDATA[ <h1><a name="p-5762-purpose-of-feature-reduce-attack-surface-from-ca-adversary-1" class="anchor" href="https://forums.kicksecure.com#p-5762-purpose-of-feature-reduce-attack-surface-from-ca-adversary-1" aria-label="Heading link"></a>purpose of feature: reduce attack surface from CA adversary</h1>
+<h4><a name="p-5762-adversary-can-2" class="anchor" href="https://forums.kicksecure.com#p-5762-adversary-can-2" aria-label="Heading link"></a>adversary can:</h4>
+<ul>
+<li>make CA cert</li>
+<li>fingerprint computer</li>
+<li>fake some HTTPS website</li>
+<li>show fake signing key only when accessed by a fingerprint</li>
+</ul>
+<h4><a name="p-5762-adversary-include-3" class="anchor" href="https://forums.kicksecure.com#p-5762-adversary-include-3" aria-label="Heading link"></a>adversary include:</h4>
+<ul>
+<li>CA authority + private fingerprinting business</li>
+<li>cloudflare</li>
+<li>nation state</li>
+</ul>
+<h4><a name="p-5762-adversary-goal-4" class="anchor" href="https://forums.kicksecure.com#p-5762-adversary-goal-4" aria-label="Heading link"></a>adversary goal:</h4>
+<ul>
+<li>target user with specific fingerprint</li>
+<li>convince user to trust fake signing key</li>
+<li>convince user to install malware</li>
+</ul>
+<h4><a name="p-5762-if-i-want-to-install-software-like-simplex-i-will-5" class="anchor" href="https://forums.kicksecure.com#p-5762-if-i-want-to-install-software-like-simplex-i-will-5" aria-label="Heading link"></a>if I want to install software like simplex I will:</h4>
+<ul>
+<li>go to their website and check their signing key: vulnerable because fake CA</li>
+<li>check against different website: also vulnerable</li>
+<li>check against keyserver to see if key revoked: also vulnerable</li>
+<li>see if other report inconsistent key: vulnerable because fingerprinting</li>
+</ul>
+<h4><a name="p-5762-fix-and-downside-6" class="anchor" href="https://forums.kicksecure.com#p-5762-fix-and-downside-6" aria-label="Heading link"></a>fix and downside</h4>
+<ol>
+<li>check key with different device: correlation of different fingerprint</li>
+<li>ask online friend to report the signing key: friend cannot be trusted</li>
+<li>ask on forum to report the signing key: also cannot be trusted</li>
+<li>ask real life friend to report the signing key: raise suspicion, time consuming</li>
+<li>get simplex onion address: only shifted the trust of the key to trust of the onion address</li>
+<li>audit and local build: time consuming to audit every time, not enough skill</li>
+</ol>
+<p>no personal fix seem good, so I propose one of the new feature that fix the problem:</p>
+<ol>
+<li>Patrick Schleizer sign popular software signing key
+<ul>
+<li>downside: more work for Schleizer</li>
+</ul>
+</li>
+<li>kicksecure repo include popular software signing key
+<ul>
+<li>upside: consistent practice with debian extrepo package</li>
+<li>upside: maintainable</li>
+<li>downside: mislead user to not verify the key independently</li>
+</ul>
+</li>
+</ol> ]]></description>
+        <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887#post_1</link>
+        <pubDate>Sun, 29 Nov 2026 05:30:10 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5762</guid>
+      </item>
+      <item>
+        <title>How to mount a usb drive and copy files from it to the user media</title>
+        <dc:creator><![CDATA[@spartack]]></dc:creator>
+        <description><![CDATA[ <p>That’s because mount require super user permissions and kicksecure uses sysmaint-split. Try with <code>udiskctl mount -b /dev/sdx</code> or if you prefer GUI the <code>gnome-disk</code> uses udiskctl underground.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-mount-a-usb-drive-and-copy-files-from-it-to-the-user-media/1883#post_4</link>
+        <pubDate>Thu, 26 Nov 2026 14:07:22 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5761</guid>
+      </item>
+      <item>
+        <title>How to create a custom Whonix workstation (Ubuntu/WIN) in QEMU/KVM kicksecure?</title>
+        <dc:creator><![CDATA[@spartack]]></dc:creator>
+        <description><![CDATA[ <p>What you need to do is to connect the Workstation to the internal network to be able to communicate with the Gateway. Afterwards  check <code>/etc/network/interfaces.d/</code> and<code>/etc/resolv.conf</code> to redirect all the traffic through the Gateway. The workstation shouldn’t have external connection by itself, just through the Gateway by static IP.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-create-a-custom-whonix-workstation-ubuntu-win-in-qemu-kvm-kicksecure/1884#post_5</link>
+        <pubDate>Thu, 26 Nov 2026 13:48:13 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5760</guid>
+      </item>
+      <item>
+        <title>Mullvad (and Tor) Browser default resolution makes you uniquely identifiable across VMs</title>
+        <dc:creator><![CDATA[@Patrick]]></dc:creator>
+        <description><![CDATA[ <p>Seems off-topic for Kicksecure as per:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.kicksecure.com/wiki/Privacy">
+  <header class="source">
+      <img src="https://www.kicksecure.com/favicon.svg?hsversion-headscript-replacement-by-server=1&amp;hsversion_from_server_replacement_unixtime=1795681814" class="site-icon" alt="" width="151" height="151">
+
+      <a href="https://www.kicksecure.com/wiki/Privacy" target="_blank" rel="noopener" title="07:25AM - 13 May 2026">Kicksecure – 13 May 26</a>
+  </header>
+
+  <article class="onebox-body">
+    <img width="500" height="500" src="https://www.kicksecure.com/w/images/d/d4/Privacy_Goals_and_Non-Goals.png?version=c36df86a4b34cee817898b5c367669b6" class="thumbnail onebox-avatar" alt="">
+
+<h3><a href="https://www.kicksecure.com/wiki/Privacy" target="_blank" rel="noopener">Privacy Goals and Non-Goals of Kicksecure</a></h3>
+
+  <p>An overview of the privacy goals and non-goals of Kicksecure, emphasizing its focus on security over privacy and anonymity.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>Related:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.kicksecure.com/wiki/System_identity_camouflage">
+  <header class="source">
+      <img src="https://www.kicksecure.com/favicon.svg?hsversion-headscript-replacement-by-server=1&amp;hsversion_from_server_replacement_unixtime=1795681814" class="site-icon" alt="" width="151" height="151">
+
+      <a href="https://www.kicksecure.com/wiki/System_identity_camouflage" target="_blank" rel="noopener" title="09:26AM - 19 May 2026">Kicksecure – 19 May 26</a>
+  </header>
+
+  <article class="onebox-body">
+    <img width="500" height="500" src="https://www.kicksecure.com/w/images/8/82/System-identity-camoflage231.png?version=54bd98d72ddded34032648a9ea354f1a" class="thumbnail onebox-avatar" alt="">
+
+<h3><a href="https://www.kicksecure.com/wiki/System_identity_camouflage" target="_blank" rel="noopener">System Identity Camouflage and Virtual Machine Cloaking</a></h3>
+
+  <p>Feature Request: The ability of an operating system (like Kicksecure, Debian, Qubes, or a generic Linux distribution) to hide its true identity or characteristics from local tracking software or applications.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+ ]]></description>
+        <link>https://forums.kicksecure.com/t/mullvad-and-tor-browser-default-resolution-makes-you-uniquely-identifiable-across-vms/1886#post_2</link>
+        <pubDate>Thu, 26 Nov 2026 12:15:25 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5759</guid>
+      </item>
+      <item>
+        <title>Mullvad (and Tor) Browser default resolution makes you uniquely identifiable across VMs</title>
+        <dc:creator><![CDATA[@faresoes]]></dc:creator>
+        <description><![CDATA[ <p>I know that this is not in the kicksecure development scope, but i think that it is critical to investigate since mullvad is the premier browser outside of tor.</p>
+<p>I found out that this website ai.updf. com can track me across virtual boxes instances while using mullvad browser.<br>
+First i noticed it after using it on my home system. I made like 3-4 different chats closed the session and forgot about it, few weeks later i open another chat in the same site from mullvad and im back with my old conversations. In both instances i used vpn with different IPs.</p>
+<p>So i decide to check what happens when i do it in virtual box. I create an ubuntu vm with fresh vpn  and when i started a new chat it didnt sent me back to my old session. So far so good.</p>
+<p>Well i decide to see what will happen on whon+Kick.<br>
+I setup A whonix gateway + kicksecure VM, i install mullvad, I open a brand new chat and im in the same session as the one from my ubuntu VM.<br>
+Everything was clean the whonix gateway the kick VM brand new unused, I even typed with diferent speed and the topics were completely different and thet that site managed to connect one ubuntu VM that was used with VPN, with another kicksecure VM that was used over tor.</p>
+<p>The only conclusion i can deliver is that there seems to be a massive leaking of hardware identifiers by Mullvad browser.</p>
+<p>And im singling it out because i do not get the leaks on brave, not on my home setup and not into my VMs. When i open new private brave every session opens brand new chat, I never get into a previous session with old chats.</p>
+<p>EDIT.</p>
+<p><strong>This is 10 times worse than i initially thought.</strong><br>
+I Tested this with Whonix Work+ gateway stations on the Tor browser. I was uniquely identified and put into the same session on both Workstation VM’s.<br>
+I told a friend of mine to test this setup and he confirmed He also got tracked across multiple VM’s.</p>
+<p>To be precise It seems that X setup makes you uniquely identifiable on your machine across VM’s.<br>
+I got tracked on 3 instances of Mullvad across 3 vms(ubuntu+Kick+Kick) and separately on 2 instances of Tor across 2 workstation VMS<br>
+It was not cross traceable from Mullvad to Tor.<br>
+Brave seems to be unaffected.</p>
+<p>EDIT 2</p>
+<p><strong>Ok so after some testing I found out the reason</strong><br>
+Its a “feature” not a bug<br>
+Mullvad and tor give you browser window resolution that is supposed to make you blend with other users, well i guess that resolution will be the same for every VM on that specific browser for every single session unless you manually change the size of the window. When I change the browser window before i go to the website i dont get into my old session but a brand new clean one every time.</p>
+<p>So let me make sense of this,<br>
+if i leave the browser window in its default size im going to be traceable across the web, across VMs for that particular browser Tor or Mullvad.<br>
+If i change it i become unique. What now?</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/mullvad-and-tor-browser-default-resolution-makes-you-uniquely-identifiable-across-vms/1886#post_1</link>
+        <pubDate>Tue, 24 Nov 2026 07:27:03 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5758</guid>
+      </item>
+      <item>
+        <title>How to create a custom Whonix workstation (Ubuntu/WIN) in QEMU/KVM kicksecure?</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p><a href="https://www.whonix.org/wiki/Other_Operating_Systems" class="inline-onebox">Anonymize Other Operating Systems</a> has instructions for making a Custom-Whonix-Workstation. The instructions for doing so with KVM are likely out of date since we switched to using the QEMU/KVM user session in libvirt for security reasons. VirtualBox may function better. Anonymizing other operating systems isn’t officially supported, but someone on the Whonix forums may be able to help. They may also be able to help with getting KVM to work if you must use it.</p>
+<p>(This is kind of off-topic here but not entirely since you’re dealing with the host side of things. Debian and Kicksecure should be identical in this regard.)</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-create-a-custom-whonix-workstation-ubuntu-win-in-qemu-kvm-kicksecure/1884#post_2</link>
+        <pubDate>Fri, 20 Nov 2026 20:42:29 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5754</guid>
+      </item>
+      <item>
+        <title>How to create a custom Whonix workstation (Ubuntu/WIN) in QEMU/KVM kicksecure?</title>
+        <dc:creator><![CDATA[@deneane3]]></dc:creator>
+        <description><![CDATA[ <p>I need to install Bluestacks. It is supported only on Windows. All other android emulators are getting detected for being virtualized.</p>
+<p>I find it impossible to create a Ubuntu, Windows VM in QEMU KVM that behaves as a Whonix workstation. I want to route the Windows VM traffic through the gateway. I find it impossible because I have this message “Libvirt connection does not support virtual network managment”.</p>
+<p>The only solution I find is to delete kicksecure and install debian… Can I do it in Kicksecure ?</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-create-a-custom-whonix-workstation-ubuntu-win-in-qemu-kvm-kicksecure/1884#post_1</link>
+        <pubDate>Fri, 20 Nov 2026 17:21:53 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5753</guid>
+      </item>
+      <item>
+        <title>How to mount a usb drive and copy files from it to the user media</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>Could you screenshot the exact error message you get, upload the screenshot to a file hosting service of your choice, and share a link to it here?</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-mount-a-usb-drive-and-copy-files-from-it-to-the-user-media/1883#post_3</link>
+        <pubDate>Thu, 19 Nov 2026 01:47:40 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5751</guid>
+      </item>
+      <item>
+        <title>How to mount a usb drive and copy files from it to the user media</title>
+        <dc:creator><![CDATA[@syed2]]></dc:creator>
+        <description><![CDATA[ <p>How to mount a usb drive and copy files from it to the user media folder ?</p>
+<p>I’ve been trying chown, chmod, mount nothing works. Permission denied.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-mount-a-usb-drive-and-copy-files-from-it-to-the-user-media/1883#post_1</link>
+        <pubDate>Thu, 19 Nov 2026 01:27:43 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5750</guid>
+      </item>
+      <item>
+        <title>How to mount a usb drive and copy files from it to the user media</title>
+        <dc:creator><![CDATA[@syed2]]></dc:creator>
+        <description><![CDATA[ <p>it’s unclear to me how can I mount the usb stick? Kicksecure file manager is pcmanfc and while the mounting is possible through the file manager, i get permission denied in the user account.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-mount-a-usb-drive-and-copy-files-from-it-to-the-user-media/1883#post_2</link>
+        <pubDate>Thu, 19 Nov 2026 01:24:21 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5749</guid>
+      </item>
+      <item>
+        <title>AMD PSP Disable</title>
+        <dc:creator><![CDATA[@kicksecure.jr6xp]]></dc:creator>
+        <description><![CDATA[ <p>Hi, has anyone disabled AMD PSP?</p>
+<p>There’s an option to turn it off in my uefi, and wanted to see if it broke anything for others? Thx.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/amd-psp-disable/1882#post_1</link>
+        <pubDate>Wed, 11 Nov 2026 17:36:55 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5746</guid>
+      </item>
+      <item>
+        <title>Weird error on exit/logout when using Bash</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>Fix created, pending review and merge:</p>
+<aside class="onebox githubcommit" data-onebox-src="https://github.com/ArrayBolt3/helper-scripts/commit/8352d385753a8ff1e8dd24c0cdbbf38158277229">
+  <header class="source">
+
+      <a href="https://github.com/ArrayBolt3/helper-scripts/commit/8352d385753a8ff1e8dd24c0cdbbf38158277229" target="_blank" rel="noopener">github.com/ArrayBolt3/helper-scripts</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="github-row">
+  <div class="github-icon-container" title="Commit">
+    <svg width="60" height="60" class="github-icon" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M10.86 7c-.45-1.72-2-3-3.86-3-1.86 0-3.41 1.28-3.86 3H0v2h3.14c.45 1.72 2 3 3.86 3 1.86 0 3.41-1.28 3.86-3H14V7h-3.14zM7 10.2c-1.22 0-2.2-.98-2.2-2.2 0-1.22.98-2.2 2.2-2.2 1.22 0 2.2.98 2.2 2.2 0 1.22-.98 2.2-2.2 2.2z"></path></svg>
+  </div>
+
+  <div class="github-info-container">
+    <h4>
+      <a href="https://github.com/ArrayBolt3/helper-scripts/commit/8352d385753a8ff1e8dd24c0cdbbf38158277229" target="_blank" rel="noopener">end-of-options</a>
+    </h4>
+
+    <div class="github-info">
+      <div class="date">
+        committed <span class="discourse-local-date" data-format="ll" data-date="2026-11-09" data-time="04:49:45" data-timezone="UTC">04:49AM - 09 Nov 26 UTC</span>
+      </div>
+
+      <div class="user">
+        <a href="https://github.com/ArrayBolt3" target="_blank" rel="noopener">
+          <img alt="" src="https://avatars.githubusercontent.com/u/104878738?v=4" class="onebox-avatar-inline" width="20" height="20">
+          ArrayBolt3
+        </a>
+      </div>
+
+      <div class="lines" title="changed 1 files with 2 additions and 2 deletions">
+        <a href="https://github.com/ArrayBolt3/helper-scripts/commit/8352d385753a8ff1e8dd24c0cdbbf38158277229" target="_blank" rel="noopener">
+          <span class="added">+2</span>
+          <span class="removed">-2</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>Note that this make take a while to make it into packages due to some other large changes that are in progress. In the mean time, the error is relatively benign and can be ignored. You could also apply the change manually if it looks safe to you and you’d like to help test it.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/weird-error-on-exit-logout-when-using-bash/1879#post_4</link>
+        <pubDate>Mon, 09 Nov 2026 04:51:19 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5744</guid>
+      </item>
+      <item>
+        <title>Weird error on exit/logout when using Bash</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>Reproduced, debugged, found root cause. When you log in with bash, the name given to the shell is <code>-bash</code> (the trailing dash indicating that it’s a login shell). Some code called during the login process and potentially during the logout process as well runs <code>command -v &lt;name of calling executable&gt;</code> to determine the path to the running script. In this context, that runs <code>command -v -bash</code>. But because of the leading dash, bash attempts to parse <code>-bash</code> as a series of options (<code>-b</code>, <code>-a</code>, <code>-s</code>, <code>-h</code>), and because <code>command</code> doesn’t recognize a <code>-b</code> option, it gripes about it, and thus you see the error.</p>
+<p>I think the solution is to run <code>command -v -- &lt;name of calling executable&gt;</code> instead. The <code>--</code> will tell Bash that what follows should not be parsed as options.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/weird-error-on-exit-logout-when-using-bash/1879#post_3</link>
+        <pubDate>Mon, 09 Nov 2026 04:45:44 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5743</guid>
+      </item>
+      <item>
+        <title>Weird error on exit/logout when using Bash</title>
+        <dc:creator><![CDATA[@ksuser227]]></dc:creator>
+        <description><![CDATA[ <p>Changing my shell to Zsh does seem silence/hide the error. So, I’m looking for suggestions on how to resolve the logout/exit behavior when using Bash.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/weird-error-on-exit-logout-when-using-bash/1879#post_2</link>
+        <pubDate>Mon, 09 Nov 2026 02:36:33 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5742</guid>
+      </item>
+      <item>
+        <title>Weird error on exit/logout when using Bash</title>
+        <dc:creator><![CDATA[@ksuser227]]></dc:creator>
+        <description><![CDATA[ <p>I’m building a kicksecure server from a Debian 13 minimal install. The process goes fine and the system is generally functional.</p>
+<p>The issue that I’m running into occurs after installing <code>kicksecure-vm-server</code> onto the Debian 13 install.</p>
+<p>Whenever I logout or exit from SSH/terminal, there are error messages:</p>
+<pre><code class="lang-auto">$ exit
+logout
+-bash: command: -b: invalid option
+command: usage: command [-pVv] command [arg ...]
+</code></pre>
+<p>The <code>logout</code> is expected but I cannot figure where or why there is a bash error pertaining to a <code>-b</code> option. Can someone please provide me some insights or where to look next? Thank you!!</p>
+<p>Is this perhaps due to me using/preferring bash instead of zsh?</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/weird-error-on-exit-logout-when-using-bash/1879#post_1</link>
+        <pubDate>Mon, 09 Nov 2026 02:13:32 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5740</guid>
+      </item>
+      <item>
+        <title>Calamares 3.3.14 segfault during manual partitioning (Lenovo Slim Pro X 14ARH7 / Ryzen 9 6900HS)</title>
+        <dc:creator><![CDATA[@kicksecure.jr6xp]]></dc:creator>
+        <description><![CDATA[ <p><a class="mention" href="https://forums.kicksecure.com/u/arraybolt3">@arraybolt3</a> yes it was efi. i mounted my original efi on my boot/efi for kickseucre. then i changed the root to ext4 instead of luks2. that seemed to solve the issue. Thx! But I think i’ll just eraase my whole disk and install a clean version so i can have luks2.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/calamares-3-3-14-segfault-during-manual-partitioning-lenovo-slim-pro-x-14arh7-ryzen-9-6900hs/1874#post_9</link>
+        <pubDate>Mon, 09 Nov 2026 01:59:21 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5739</guid>
+      </item>
+      <item>
+        <title>Screen brightness does not change</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>Known issue, fix has already been created but hasn’t been merged since there are other things that need to be fixed before it can be merged.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/screen-brightness-does-not-change/1878#post_2</link>
+        <pubDate>Sun, 08 Nov 2026 19:07:11 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5738</guid>
+      </item>
+      <item>
+        <title>Screen brightness does not change</title>
+        <dc:creator><![CDATA[@SpecialBook]]></dc:creator>
+        <description><![CDATA[ <p>The brightness of the screen on the laptop does not change, it worked before</p>
+<p>‘/usr/bin/backlight-tool-dist-agent get’ was unable to get the system’s current backlight value! Possible causes:</p>
+<ul>
+<li>The system does not support display brightness controls.</li>
+<li>Your user account is not a member of the ‘sudo’ or ‘privleap’ groups.</li>
+</ul>
+<p>Output from ‘backlight-tool-dist-agent’:</p>
+<p><a>/usr/bin/backlight-tool-dist-handler</a>: ERROR: no per-user runtime dir, cannot create a lock directory!<br>
+<a>/usr/bin/backlight-tool-dist-agent</a>: ERROR: Could not get backlight percentage!</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/screen-brightness-does-not-change/1878#post_1</link>
+        <pubDate>Sun, 08 Nov 2026 18:49:07 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5737</guid>
+      </item>
+      <item>
+        <title>Two of my laptop CPU cores are offline on Kicksecure</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>You’re most likely running into a consequence of hyperthreading being disabled in Kicksecure. Hyperthreading allows a single CPU core to “pretend” to be multiple cores; this provides greater performance in some situations, but also opens the door for entire families of CPU vulnerabilities like <a href="https://en.wikipedia.org/wiki/Foreshadow">L1TF/Foreshadow</a>. It is therefore recommended that you leave hyperthreading disabled and ignore the offline CPU “cores”.</p>
+<p>If you want to enable hyperthreading anyway, you may be able to use the instructions here to add the <code>smt=-1</code> parameter to your kernel command line:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.kicksecure.com/wiki/Grub#Temporary_Kernel_Boot_Parameter_Change">
+  <header class="source">
+      <img src="https://www.kicksecure.com/favicon.svg?hsversion-headscript-replacement-by-server=1&amp;hsversion_from_server_replacement_unixtime=1794126614" class="site-icon" alt="" width="151" height="151">
+
+      <a href="https://www.kicksecure.com/wiki/Grub#Temporary_Kernel_Boot_Parameter_Change" target="_blank" rel="noopener" title="07:25AM - 13 May 2026">Kicksecure – 13 May 26</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/430;"><img src="https://www.kicksecure.com/w/images/7/7e/Live-mode-promo.jpg?version=74f76110a32f37836677f4609a5c6551" class="thumbnail" alt="" width="690" height="431"></div>
+
+<h3><a href="https://www.kicksecure.com/wiki/Grub#Temporary_Kernel_Boot_Parameter_Change" target="_blank" rel="noopener">Temporary Kernel Boot Parameter Change - grub bootloader Configuration Changes</a></h3>
+
+  <p>Kernel Boot Parameter Changes</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+ ]]></description>
+        <link>https://forums.kicksecure.com/t/two-of-my-laptop-cpu-cores-are-offline-on-kicksecure/1877#post_2</link>
+        <pubDate>Sun, 08 Nov 2026 16:40:50 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5736</guid>
+      </item>
+      <item>
+        <title>How to verify running Kicksecure version?</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>We like to avoid closing topics generally because we try to keep one forum thread for every distinct topic. (Unlike some forums where “necrobumping” is considered bad, we actively encourage it and merge together multiple threads referring to the same topic.) However, if you’d like to not get notified of further replies, you can clik the bell icon underneath and to the left of the “Reply” button at the bottom of the page, then click “Normal” or “Muted” depending on your preference.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-verify-running-kicksecure-version/1872#post_11</link>
+        <pubDate>Sun, 08 Nov 2026 16:33:40 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5735</guid>
+      </item>
+      <item>
+        <title>Two of my laptop CPU cores are offline on Kicksecure</title>
+        <dc:creator><![CDATA[@shaylabeige]]></dc:creator>
+        <description><![CDATA[ <p>I’m running Kicksecure on Lenovo T560 ever since the install two of the CPU cores have been offline.</p>
+<p>Is there a way to fix it so i can use all of my cpus. (no modifications have been done on laptop or kicksecure, both used as is, only virtualization enabled in bios)</p>
+<p>I tossed bunch of commands suggested by GPT here are the results:</p>
+<p>lscpu</p>
+<blockquote>
+<p>Architecture:                x86_64<br>
+CPU op-mode(s):            32-bit, 64-bit<br>
+Address sizes:             39 bits physical, 48 bits virtual<br>
+Byte Order:                Little Endian<br>
+CPU(s):                      4<br>
+On-line CPU(s) list:       0,1<br>
+Off-line CPU(s) list:      2,3<br>
+Vendor ID:                   GenuineIntel<br>
+Model name:                Intel(R) Core™ i5-6300U CPU @ 2.40GHz<br>
+CPU family:              6<br>
+Model:                   78<br>
+Thread(s) per core:      1<br>
+Core(s) per socket:      2<br>
+Socket(s):               1<br>
+Stepping:                3<br>
+CPU(s) scaling MHz:      91%<br>
+CPU max MHz:             3000.0000<br>
+CPU min MHz:             400.0000<br>
+BogoMIPS:                4999.90<br>
+Flags:                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss<br>
+ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonsto<br>
+p_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg cx16 xtpr pdcm pcid sse<br>
+4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault<br>
+epb pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust sgx bmi1 smep bmi2<br>
+erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts h<br>
+wp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities<br>
+Virtualization features:<br>
+Virtualization:            VT-x<br>
+Caches (sum of all):<br>
+L1d:                       64 KiB (2 instances)<br>
+L1i:                       64 KiB (2 instances)<br>
+L2:                        512 KiB (2 instances)<br>
+L3:                        3 MiB (1 instance)<br>
+NUMA:<br>
+NUMA node(s):              1<br>
+NUMA node0 CPU(s):         0,1<br>
+Vulnerabilities:<br>
+Gather data sampling:      Mitigation; AVX disabled, no microcode<br>
+Indirect target selection: Mitigation; Aligned branch/return thunks<br>
+Itlb multihit:             KVM: Mitigation: VMX disabled<br>
+L1tf:                      Mitigation; PTE Inversion; VMX cache flushes, SMT disabled<br>
+Mds:                       Mitigation; Clear CPU buffers; SMT disabled<br>
+Meltdown:                  Mitigation; PTI<br>
+Mmio stale data:           Mitigation; Clear CPU buffers; SMT disabled<br>
+Reg file data sampling:    Not affected<br>
+Retbleed:                  Mitigation; IBRS<br>
+Spec rstack overflow:      Not affected<br>
+Spec store bypass:         Mitigation; Speculative Store Bypass disabled<br>
+Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization<br>
+Spectre v2:                Mitigation; IBRS; IBPB always-on; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected<br>
+Srbds:                     Mitigation; Microcode<br>
+Tsa:                       Not affected<br>
+Tsx async abort:           Mitigation; TSX disabled<br>
+Vmscape:                   Mitigation; IBPB before exit to userspace</p>
+</blockquote>
+<p>cat /sys/devices/system/cpu/possible<br>
+0-3<br>
+cat /sys/devices/system/cpu/present<br>
+0-3<br>
+cat /sys/devices/system/cpu/online<br>
+0-1</p>
+<p>cat /proc/cmdline</p>
+<blockquote>
+<p>BOOT_IMAGE=/vmlinuz-6.12.113+deb13-amd64 root=UUID=d8520f45-5b29-448f-9c2f-e37835d1fc9b ro mitigations=auto,nosmt nosmt=force spectre_v2=on spectre_bhi=on kpti=1 pti=on spec_store_bypass_disable=on ssbd=force-on l1tf=full,force kvm-intel.vmentry_l1d_flush=always mds=full,nosmt tsx=off tsx_async_abort=full,nosmt kvm.nx_huge_pages=force l1d_flush=on mmio_stale_data=full,nosmt retbleed=auto,nosmt kvm.mitigate_smt_rsb=1 gather_data_sampling=force reg_file_data_sampling=on indirect_target_selection=force vmscape=force slab_nomerge slab_debug=FZ init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off kfence.sample_interval=100 vdso32=0 cfi=kcfi ia32_emulation=0 efi_pstore.pstore_disable=1 erst_disable proc_mem.force_override=ptrace amd_iommu=force_isolation intel_iommu=on iommu=force iommu.passthrough=0 iommu.strict=1 efi=disable_early_pci_dma random.trust_cpu=off random.trust_bootloader=off extra_latent_entropy init_on_alloc=1 init_on_free=1 rd.luks.uuid=f521363f-f6ce-4094-a71c-09002fa89f04 loglevel=0 quiet rd.emergency=halt rd.shell=0</p>
+</blockquote>
+<p>nproc<br>
+2<br>
+cat /proc/self/status | grep -E “Cpus_allowed|Cpus_allowed_list”</p>
+<blockquote>
+<p>Cpus_allowed:   f<br>
+Cpus_allowed_list:      0-3</p>
+</blockquote>
+<p>sudo dmidecode -t processor</p>
+<blockquote>
+<p>dmidecode 3.6</p>
+<p>Getting SMBIOS data from sysfs.<br>
+SMBIOS 2.8 present.</p>
+<p>Handle 0x0007, DMI type 4, 48 bytes<br>
+Processor Information<br>
+Socket Designation: U3E1<br>
+Type: Central Processor<br>
+Family: Core i5<br>
+Manufacturer: Intel(R) Corporation<br>
+ID: (deleted by me for anonymity)<br>
+Signature: Type 0, Family 6, Model 78, Stepping 3<br>
+Flags:<br>
+FPU (Floating-point unit on-chip)<br>
+VME (Virtual mode extension)<br>
+DE (Debugging extension)<br>
+PSE (Page size extension)<br>
+TSC (Time stamp counter)<br>
+MSR (Model specific registers)<br>
+PAE (Physical address extension)<br>
+MCE (Machine check exception)<br>
+CX8 (CMPXCHG8 instruction supported)<br>
+APIC (On-chip APIC hardware supported)<br>
+SEP (Fast system call)<br>
+MTRR (Memory type range registers)<br>
+PGE (Page global enable)<br>
+MCA (Machine check architecture)<br>
+CMOV (Conditional move instruction supported)<br>
+PAT (Page attribute table)<br>
+PSE-36 (36-bit page size extension)<br>
+CLFSH (CLFLUSH instruction supported)<br>
+DS (Debug store)<br>
+ACPI (ACPI supported)<br>
+MMX (MMX technology supported)<br>
+FXSR (FXSAVE and FXSTOR instructions supported)<br>
+SSE (Streaming SIMD extensions)<br>
+SSE2 (Streaming SIMD extensions 2)<br>
+SS (Self-snoop)<br>
+HTT (Multi-threading)<br>
+TM (Thermal monitor supported)<br>
+PBE (Pending break enabled)<br>
+Version: Intel(R) Core™ i5-6300U CPU @ 2.40GHz<br>
+Voltage: 1.0 V<br>
+External Clock: 100 MHz<br>
+Max Speed: 8300 MHz<br>
+Current Speed: 2400 MHz<br>
+Status: Populated, Enabled<br>
+Upgrade: Other<br>
+L1 Cache Handle: 0x0004<br>
+L2 Cache Handle: 0x0005<br>
+L3 Cache Handle: 0x0006<br>
+Serial Number: None<br>
+Asset Tag: None<br>
+Part Number: None<br>
+Core Count: 2<br>
+Core Enabled: 2<br>
+Thread Count: 4<br>
+Characteristics:<br>
+64-bit capable<br>
+Multi-Core<br>
+Hardware Thread<br>
+Execute Protection<br>
+Enhanced Virtualization<br>
+Power/Performance Control</p>
+<p>Laptop model Lenovo T560 CPU: i5-6300U 2.4ghz Memory type: DDR3L-1600 Processor graphics: Intel HD Graphics 520</p>
+</blockquote> ]]></description>
+        <link>https://forums.kicksecure.com/t/two-of-my-laptop-cpu-cores-are-offline-on-kicksecure/1877#post_1</link>
+        <pubDate>Sun, 08 Nov 2026 08:03:43 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5734</guid>
+      </item>
+      <item>
+        <title>Problems with tirdad module</title>
+        <dc:creator><![CDATA[@user4023]]></dc:creator>
+        <description><![CDATA[ <p>Ran into similar issue . . It could be that initramfs needs to be updated to reflect changes made to kernel modules.</p>
+<p>For me this worked:</p>
+<p>Reset MOK through sysmaint menu.</p>
+<p>(Not sure anymore  if this was needed → sudo dkms generate_mok)</p>
+<p>Rebuild/Enroll MOK through sysmaint menu.</p>
+<p>reboot</p>
+<p>Then rebuild initramfs startup<br>
+sudo dracut --regenerate-all --force</p>
+<p>Cheers,</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/problems-with-tirdad-module/1876#post_3</link>
+        <pubDate>Sun, 08 Nov 2026 07:38:30 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5733</guid>
+      </item>
+      <item>
+        <title>How to verify running Kicksecure version?</title>
+        <dc:creator><![CDATA[@user4023]]></dc:creator>
+        <description><![CDATA[ <p>Hi Guys, this is TS. I think all by now have given there input and I would like to close this discussion with a short summary.</p>
+<p>My orginal question was: how to verify the running Kicksecure(minor) version. The short answer is: that is not possible. Currently only the major version can be found in /etc/kicksecure_version.</p>
+<p>Remarks were made about the usefullness of needing to now the exact running minor version since the major version + updates constitutes the latest updated minor version. That is a solid point.</p>
+<p>If anyone would like to make a featuture request to show the minor version anywhere, that of course is there prerogative.</p>
+<p>With that being said I would like to close this topic and thank all for taking the time to contribute.</p>
+<p>Cheers,</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-verify-running-kicksecure-version/1872#post_10</link>
+        <pubDate>Sun, 08 Nov 2026 07:26:59 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5732</guid>
+      </item>
+      <item>
+        <title>Problems with tirdad module</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>I’m not sure what problem you’re running into from this description. Does tirdad appear to not be updating? Is an error message related to it appearing in systemcheck? Is there some other issue with it?</p>
+<aside class="quote no-group" data-username="ASmith" data-post="1" data-topic="1876">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/a/94ad74/48.png" class="avatar"> ASmith:</div>
+<blockquote>
+<p>The closest to “fact” seems to be dkms which claims 0.3.5 -1.</p>
+</blockquote>
+</aside>
+<p>Looking at <a href="https://github.com/Kicksecure/tirdad/blob/master/debian/changelog" class="inline-onebox">tirdad/debian/changelog at master · Kicksecure/tirdad · GitHub</a> as of today:</p>
+<pre><code class="lang-auto">tirdad (0:0.3.5-1) unstable; urgency=medium
+
+  * New upstream version (local package).
+
+ -- Patrick Schleizer &lt;adrelanos@whonix.org&gt;  Mon, 17 Aug 2026 04:28:30 +0000
+</code></pre>
+<p>So that looks like the latest available version. The <code>0:</code> missing at the start is normal.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/problems-with-tirdad-module/1876#post_2</link>
+        <pubDate>Sun, 08 Nov 2026 00:08:37 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5731</guid>
+      </item>
+      <item>
+        <title>Calamares 3.3.14 segfault during manual partitioning (Lenovo Slim Pro X 14ARH7 / Ryzen 9 6900HS)</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>Some of the screens are missing which makes it a bit hard to tell what’s happening, but:</p>
+<ol>
+<li>Are you sure your system is actually a UEFI system? You probably already know this, but there are two major firmware types used by most PCs, BIOS (older) and UEFI (newer).</li>
+<li>If your previous OS install didn’t have an EFI system partition, you’re using a BIOS system, and should NOT create a UEFI partition at all. If your system <em>does</em> have an EFI partition, do NOT create a new one, instead tell Calamares to reuse the existing one without reformatting it.</li>
+</ol>
+<p>That might resolve the problem.</p>
+<p>If the issue really is that you can’t create new LUKS partitions alongside existing ones, then you may have to use the erase disk option. I somewhat doubt this is the issue though. Will try to reproduce.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/calamares-3-3-14-segfault-during-manual-partitioning-lenovo-slim-pro-x-14arh7-ryzen-9-6900hs/1874#post_8</link>
+        <pubDate>Sun, 08 Nov 2026 00:02:32 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5730</guid>
+      </item>
+      <item>
+        <title>Problems with tirdad module</title>
+        <dc:creator><![CDATA[@ASmith]]></dc:creator>
+        <description><![CDATA[ <p>The system says I have tirdad installed.  It says that there is a module.  In the past, it has even loaded the module --supposedly.  At this point, given the information I have thus far, I could not tell you which version of tirdad I have because I get conflicting information.  The closest to “fact” seems to be dkms which claims 0.3.5 -1.  I am no stranger to the command line but I have gone around in enough circles that it is time to ask for help.  My installation is nothing crazy and the only thing that is not “stock” is the sysmaint split which is, for the time being, uninstalled for convenience while building the system.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/problems-with-tirdad-module/1876#post_1</link>
+        <pubDate>Sat, 07 Nov 2026 21:33:55 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5729</guid>
+      </item>
+      <item>
+        <title>Calamares 3.3.14 segfault during manual partitioning (Lenovo Slim Pro X 14ARH7 / Ryzen 9 6900HS)</title>
+        <dc:creator><![CDATA[@kicksecure.jr6xp]]></dc:creator>
+        <description><![CDATA[ <p><a class="mention" href="https://forums.kicksecure.com/u/arraybolt3">@arraybolt3</a> used ai to do some troubleshooting.</p>
+<p>could this be the issue and some solutions?? or s omething else?</p>
+<p><strong>The Calamares LUKS/partition-creation segfault — known, widespread, with workarounds</strong></p>
+<p>This class of bug isn’t limited to Kicksecure; it appears across distros that ship Calamares with the sfdisk backend, especially in <strong>manual partitioning + LUKS</strong> scenarios:</p>
+<p><strong>Upstream bug trackers:</strong></p>
+<ul>
+<li><strong>Codeberg Calamares <span class="hashtag-raw">#2426</span> — “Segmentation fault while creating LUKS partitions”</strong> (the exact crash: installer dies at partition-creation job) → <a href="https://codeberg.org/Calamares/calamares/issues/2426" class="inline-onebox" rel="noopener nofollow ugc">#2426 - Segmentation fault while creating LUKS partitions - Calamares/calamares - Codeberg.org</a></li>
+<li><strong>Codeberg Calamares <span class="hashtag-raw">#2454</span> — “Replace Partition” splits partitions incorrectly with separate /boot</strong> (Calamares forces a new /boot + LUKS split even when one exists; workaround: delete existing /boot and LUKS first) → <a href="https://codeberg.org/Calamares/calamares/issues/2454" class="inline-onebox" rel="noopener nofollow ugc">#2454 - "Replace Partion" Issues with Separate /boot - Calamares/calamares - Codeberg.org</a></li>
+</ul>
+<p><strong>Reports on other distros (same backend, same symptom):</strong></p>
+<ul>
+<li>Manjaro: installer stops/crashes making a LUKS partition — <a href="https://forum.manjaro.org/t/manjaro-installer-stops-after-trying-to-make-a-luks-partition/113827" class="inline-onebox" rel="noopener nofollow ugc">Manjaro Installer Stops After Trying to Make a LUKS Partition - Support - Manjaro Linux Forum</a></li>
+<li>Manjaro: Calamares crashes entering custom partitioning — <a href="https://forum.manjaro.org/t/calamares-crashes-upon-entering-the-custom-disk-partitioning-section/174322" class="inline-onebox" rel="noopener nofollow ugc">Calamares crashes upon entering the custom disk partitioning section - Support - Manjaro Linux Forum</a></li>
+<li>Manjaro: encryption partition bugs (formatting an existing LUKS/ext4 partition never offers the encrypt option) — <a href="https://forum.manjaro.org/t/problem-with-calamares-and-partition-encryption/140510" class="inline-onebox" rel="noopener nofollow ugc">Problem with calamares and partition encryption - Support - Manjaro Linux Forum</a></li>
+<li>Nitrux: “fails to create new partitions” — <a href="https://github.com/Nitrux/nitrux-bug-tracker/issues/55" class="inline-onebox" rel="noopener nofollow ugc">Calamares fails to create new partitions when selecting 'Replace partition' · Issue #55 · Nitrux/nitrux-bug-tracker · GitHub</a></li>
+</ul>
+<p><strong>Workarounds people actually use successfully:</strong></p>
+<ol>
+<li><strong>Pre-create all partitions outside Calamares</strong> (parted/cryptsetup/mkfs from a live session or GParted), then in Calamares only assign mount points to existing partitions — the buggy create-partition job never runs. This is the most-cited reliable workaround across the threads above.</li>
+<li><strong>Delete the pre-existing LUKS//boot partitions first</strong>, then use guided modes (“Replace a partition” / “Erase disk”) — guided paths bypass manual-mode bugs (per Codeberg <span class="hashtag-raw">#2454</span> and the Manjaro threads).</li>
+<li><strong>Skip Calamares entirely</strong> — some users install the underlying distro via its non-Calamares installer (e.g., Debian’s debian-installer) or by-hand Arch-style, then use <strong>Kicksecure’s official Debian-morph path</strong> ( <a href="http://kicksecure.com/wiki/Debian" class="inline-onebox" rel="noopener nofollow ugc">Install Kicksecure inside Debian</a> ) to transform it into Kicksecure.</li>
+<li><strong>Fresh-disk installs don’t hit it</strong> — the crash class is overwhelmingly “manual partitions + existing LUKS/dual-boot disk”; Erase Disk on an empty drive generally works.</li>
+</ol>
+<p><strong>Root cause area (for devs):</strong> the KPMCore <code>pmsfdiskbackendplugin</code> partition-creation path, and Calamares’s LUKS handling limitations (it also has documented weaknesses reusing existing LUKS partitions and separate /boot configurations, per the Calamares LUKS deployment wiki: <a href="https://github.com/calamares/calamares/wiki/Deploy-LUKS" class="inline-onebox" rel="noopener nofollow ugc">Deploy LUKS · calamares/calamares Wiki · GitHub</a>).</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/calamares-3-3-14-segfault-during-manual-partitioning-lenovo-slim-pro-x-14arh7-ryzen-9-6900hs/1874#post_7</link>
+        <pubDate>Fri, 06 Nov 2026 23:52:44 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5725</guid>
+      </item>
+      <item>
+        <title>Calamares 3.3.14 segfault during manual partitioning (Lenovo Slim Pro X 14ARH7 / Ryzen 9 6900HS)</title>
+        <dc:creator><![CDATA[@kicksecure.jr6xp]]></dc:creator>
+        <description><![CDATA[ <p><a class="mention" href="https://forums.kicksecure.com/u/arraybolt3">@arraybolt3</a> Yes, i’ve uploaded 4 pics.</p>
+<p>My process:</p>
+<ol>
+<li>create boot /boot with no flag at about 5000mb</li>
+<li>create efi at /boot/efi with boot flag at about 1000mb</li>
+<li>create root at / with root flag abtou 50-70 gb.</li>
+</ol>
+<p>is t his sufficient??</p>
+<div class="d-image-grid">
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://forums.kicksecure.com/uploads/default/original/1X/a23aa911d664a1a0c77f86af8b403a61c0ced9dc.jpeg" data-download-href="https://forums.kicksecure.com/uploads/default/a23aa911d664a1a0c77f86af8b403a61c0ced9dc" title="2026-11-06-16-25-00-301"><img src="https://forums.kicksecure.com/uploads/default/optimized/1X/a23aa911d664a1a0c77f86af8b403a61c0ced9dc_2_375x500.jpeg" alt="2026-11-06-16-25-00-301" data-base62-sha1="n991PMKIE0P7DUtDFgqAWHu8hwo" width="375" height="500" srcset="https://forums.kicksecure.com/uploads/default/optimized/1X/a23aa911d664a1a0c77f86af8b403a61c0ced9dc_2_375x500.jpeg, https://forums.kicksecure.com/uploads/default/optimized/1X/a23aa911d664a1a0c77f86af8b403a61c0ced9dc_2_562x750.jpeg 1.5x, https://forums.kicksecure.com/uploads/default/optimized/1X/a23aa911d664a1a0c77f86af8b403a61c0ced9dc_2_750x1000.jpeg 2x" data-dominant-color="9F9E96"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://forums.kicksecure.com/uploads/default/original/1X/e4a61d4f724e0a90c003707c5e5a93c4abb7eb26.jpeg" data-download-href="https://forums.kicksecure.com/uploads/default/e4a61d4f724e0a90c003707c5e5a93c4abb7eb26" title="2026-11-06-16-24-30-394"><img src="https://forums.kicksecure.com/uploads/default/optimized/1X/e4a61d4f724e0a90c003707c5e5a93c4abb7eb26_2_375x500.jpeg" alt="2026-11-06-16-24-30-394" data-base62-sha1="wCILePFeeSdk3INwu99LJayJ87s" width="375" height="500" srcset="https://forums.kicksecure.com/uploads/default/optimized/1X/e4a61d4f724e0a90c003707c5e5a93c4abb7eb26_2_375x500.jpeg, https://forums.kicksecure.com/uploads/default/optimized/1X/e4a61d4f724e0a90c003707c5e5a93c4abb7eb26_2_562x750.jpeg 1.5x, https://forums.kicksecure.com/uploads/default/optimized/1X/e4a61d4f724e0a90c003707c5e5a93c4abb7eb26_2_750x1000.jpeg 2x" data-dominant-color="A6AAA9"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://forums.kicksecure.com/uploads/default/original/1X/a76a286ce2b5a491041eadae9481783fa3a343eb.jpeg" data-download-href="https://forums.kicksecure.com/uploads/default/a76a286ce2b5a491041eadae9481783fa3a343eb" title="2026-11-06-16-23-36-840"><img src="https://forums.kicksecure.com/uploads/default/optimized/1X/a76a286ce2b5a491041eadae9481783fa3a343eb_2_375x500.jpeg" alt="2026-11-06-16-23-36-840" data-base62-sha1="nT1b9jeawuFH5UVCs65rt2mAXtV" width="375" height="500" srcset="https://forums.kicksecure.com/uploads/default/optimized/1X/a76a286ce2b5a491041eadae9481783fa3a343eb_2_375x500.jpeg, https://forums.kicksecure.com/uploads/default/optimized/1X/a76a286ce2b5a491041eadae9481783fa3a343eb_2_562x750.jpeg 1.5x, https://forums.kicksecure.com/uploads/default/optimized/1X/a76a286ce2b5a491041eadae9481783fa3a343eb_2_750x1000.jpeg 2x" data-dominant-color="A2A4A3"></a></div><p></p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://forums.kicksecure.com/uploads/default/original/1X/3459f7e777d90a91c1e7621e70da7f184d54ae90.jpeg" data-download-href="https://forums.kicksecure.com/uploads/default/3459f7e777d90a91c1e7621e70da7f184d54ae90" title="2026-11-06-16-22-51-884"><img src="https://forums.kicksecure.com/uploads/default/optimized/1X/3459f7e777d90a91c1e7621e70da7f184d54ae90_2_375x500.jpeg" alt="2026-11-06-16-22-51-884" data-base62-sha1="7t7Ag2NIND2tlrwUuj7pyxpCwZa" width="375" height="500" srcset="https://forums.kicksecure.com/uploads/default/optimized/1X/3459f7e777d90a91c1e7621e70da7f184d54ae90_2_375x500.jpeg, https://forums.kicksecure.com/uploads/default/optimized/1X/3459f7e777d90a91c1e7621e70da7f184d54ae90_2_562x750.jpeg 1.5x, https://forums.kicksecure.com/uploads/default/optimized/1X/3459f7e777d90a91c1e7621e70da7f184d54ae90_2_750x1000.jpeg 2x" data-dominant-color="A4A6A6"></a></div><p></p>
+</div> ]]></description>
+        <link>https://forums.kicksecure.com/t/calamares-3-3-14-segfault-during-manual-partitioning-lenovo-slim-pro-x-14arh7-ryzen-9-6900hs/1874#post_6</link>
+        <pubDate>Fri, 06 Nov 2026 22:58:25 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5724</guid>
+      </item>
+      <item>
+        <title>Calamares 3.3.14 segfault during manual partitioning (Lenovo Slim Pro X 14ARH7 / Ryzen 9 6900HS)</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>The GPUs are pretty unlikely to be a problem, and I doubt a full erase is necessary (though if you don’t care about losing your existing install, it might be worth a try)…</p>
+<aside class="quote no-group" data-username="arraybolt3" data-post="2" data-topic="1874">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/arraybolt3/48/88_2.png" class="avatar"> arraybolt3:</div>
+<blockquote>
+<p>Given your partition sizes, it looks like you’re using manual partitioning. If neither of the above fixes work, please list step by step exactly which buttons you click and in what order to create the manual partitioning layout you’re using, as this will probably be necessary to reproduce the issue, and we might notice something you’re clicking that’s incorrect. Screenshots would also be useful.</p>
+</blockquote>
+</aside>
+<p>If this is an option for you, it would be helpful to have this data.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/calamares-3-3-14-segfault-during-manual-partitioning-lenovo-slim-pro-x-14arh7-ryzen-9-6900hs/1874#post_5</link>
+        <pubDate>Fri, 06 Nov 2026 21:45:04 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5723</guid>
+      </item>
+      <item>
+        <title>Calamares 3.3.14 segfault during manual partitioning (Lenovo Slim Pro X 14ARH7 / Ryzen 9 6900HS)</title>
+        <dc:creator><![CDATA[@kicksecure.jr6xp]]></dc:creator>
+        <description><![CDATA[ <p><a class="mention" href="https://forums.kicksecure.com/u/arraybolt3">@arraybolt3</a> I installed on a new USB, and I i got rid of gather_data_sampling=force and that didn’t do anything. I do have 2 gpu’s - AMD and Nvidia in my laptop. Could that be the reason? Or maybe i just have to do a full system erasure? Thx for the help!</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/calamares-3-3-14-segfault-during-manual-partitioning-lenovo-slim-pro-x-14arh7-ryzen-9-6900hs/1874#post_4</link>
+        <pubDate>Fri, 06 Nov 2026 21:37:37 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5722</guid>
+      </item>
+      <item>
+        <title>How to verify running Kicksecure version?</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <aside class="quote no-group" data-username="catharinewine25315" data-post="7" data-topic="1872">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/c/dbc845/48.png" class="avatar"> catharinewine25315:</div>
+<blockquote>
+<p>—</p>
+</blockquote>
+</aside>
+<p>There are hallmarks of generative AI use in this comment like the em-dash quoted. We allow the use of these technologies for writing forum posts, but require that use be disclosed up-front. Please see:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.kicksecure.com/wiki/Policy_On_Artificial_Intelligence">
+  <header class="source">
+      <img src="https://www.kicksecure.com/favicon.svg?hsversion-headscript-replacement-by-server=1&amp;hsversion_from_server_replacement_unixtime=1793956556" class="site-icon" alt="" width="40" height="40">
+
+      <a href="https://www.kicksecure.com/wiki/Policy_On_Artificial_Intelligence" target="_blank" rel="noopener" title="01:01PM - 13 September 2026">Kicksecure – 13 Sep 26</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/459;"><img src="https://www.kicksecure.com/w/images/0/07/Ai-policy.png?version=fe88576e0f73bce5f587892f9db23bc0" class="thumbnail" alt="" width="690" height="460"></div>
+
+<h3><a href="https://www.kicksecure.com/wiki/Policy_On_Artificial_Intelligence" target="_blank" rel="noopener">Kicksecure Policy on Artificial Intelligence (AI)</a></h3>
+
+  <p>Do not post AI-generated content without clearly marking it as AI-generated.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<aside class="quote no-group" data-username="catharinewine25315" data-post="7" data-topic="1872">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/c/dbc845/48.png" class="avatar"> catharinewine25315:</div>
+<blockquote>
+<p>Still, a minor version in /etc/kicksecure_version has some diagnostic value even if it can’t prove you’re fully updated: it tells you which snapshot you actually booted, which helps when filing a bug report or comparing two machines.</p>
+</blockquote>
+</aside>
+<p>“Snapshot” isn’t meaningful as Kicksecure doesn’t have a native snapshotting mechanism at the moment. Because package updates happen without point releases sometimes (frequently even), the only way to be sure what software versions you’re running are to check package versions directly using something like <code>dpkg-query -s &lt;package name&gt;</code>.</p>
+<aside class="quote no-group" data-username="catharinewine25315" data-post="7" data-topic="1872">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/c/dbc845/48.png" class="avatar"> catharinewine25315:</div>
+<blockquote>
+<p>An EOL warning would arguably be the more useful thing to surface.</p>
+</blockquote>
+</aside>
+<p>EOL warnings are already integrated into Kicksecure.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-verify-running-kicksecure-version/1872#post_8</link>
+        <pubDate>Fri, 06 Nov 2026 18:02:52 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5718</guid>
+      </item>
+      <item>
+        <title>Kicksecure Qubes Template Development - Qubes Integration</title>
+        <dc:creator><![CDATA[@Patrick]]></dc:creator>
+        <description><![CDATA[ <aside class="onebox githubissue" data-onebox-src="https://github.com/QubesOS/qubes-issues/issues/11254">
+  <header class="source">
+
+      <a href="https://github.com/QubesOS/qubes-issues/issues/11254" target="_blank" rel="noopener">github.com/QubesOS/qubes-issues</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="github-row">
+  <div class="github-icon-container" title="Issue" data-github-private-repo="false">
+	  <svg width="60" height="60" class="github-icon" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg>
+  </div>
+
+  <div class="github-info-container">
+    <h4>
+      <a href="https://github.com/QubesOS/qubes-issues/issues/11254" target="_blank" rel="noopener">qubes-template build on Qubes infrastructure broken, no longer building Qubes Templates</a>
+    </h4>
+
+    <div class="github-info">
+      <div class="date">
+        opened <span class="discourse-local-date" data-format="ll" data-date="2026-11-06" data-time="09:58:11" data-timezone="UTC">09:58AM - 06 Nov 26 UTC</span>
+      </div>
+
+
+      <div class="user">
+        <a href="https://github.com/adrelanos" target="_blank" rel="noopener">
+          <img alt="" src="https://avatars.githubusercontent.com/u/1985040?v=4" class="onebox-avatar-inline" width="20" height="20">
+          adrelanos
+        </a>
+      </div>
+    </div>
+
+    <div class="labels">
+        <span style="display:inline-block;margin-top:2px;background-color: #B8B8B8;padding: 2px;border-radius: 4px;color: #fff;margin-left: 3px;">
+          P: default
+        </span>
+    </div>
+  </div>
+</div>
+
+  <div class="github-row">
+    <p class="github-body-container">### Qubes OS release
+
+n/a
+
+### Brief summary
+
+qubes-template Fedora, Kicksecure,<span class="show-more-container"><a href="" rel="noopener" class="show-more">…</a></span><span class="excerpt hidden"> Whonix failing.
+
+@marmarek's recent Fedora template build command 2 days ago did not result in an actual template build. Neither did mine for Kicksecure and Whonix a day ago.
+
+### Steps to reproduce
+
+Add a build command as usual by OpenPGP signed issue comment here: https://github.com/QubesOS/updates-status/issues/566#issuecomment-6621920633
+
+### Expected behavior
+
+Visible error message or template build.
+
+* If image building succeeded, those can be found here: https://github.com/QubesOS/updates-status/issues
+* If image building failed, those can be found here: https://github.com/QubesOS/build-issues/issues
+
+Neither happened in this case.
+
+### Actual behavior
+
+No visible error message, no template build.
+
+### Additional information
+
+I am unaware of any logs to investigate further. This might be something only maintainers with Qubes infrastructure access might be able to debug.</span></p>
+  </div>
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+ ]]></description>
+        <link>https://forums.kicksecure.com/t/kicksecure-qubes-template-development-qubes-integration/679?page=2#post_34</link>
+        <pubDate>Fri, 06 Nov 2026 09:58:36 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5716</guid>
+      </item>
+      <item>
+        <title>Kicksecure 18.2.4.2 - Point Release!</title>
+        <dc:creator><![CDATA[@Patrick]]></dc:creator>
+        <description><![CDATA[ <aside class="onebox discoursetopic" data-onebox-src="https://forums.whonix.org/t/security-dsa-6607-1-cve-2026-109518-apt-security-update-man-in-the-middle-arbitrary-code-execution/23695">
+  <header class="source">
+      <img src="https://forums.whonix.org/uploads/default/optimized/2X/3/37fe81e592143b0c01c9656c44069b4bfdd3990e_2_32x32.ico" class="site-icon" alt="" width="32" height="32">
+
+      <a href="https://forums.whonix.org/t/security-dsa-6607-1-cve-2026-109518-apt-security-update-man-in-the-middle-arbitrary-code-execution/23695" target="_blank" rel="noopener" title="03:05PM - 04 November 2026">Whonix Forum – 4 Nov 26</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/255;"><img src="https://forums.whonix.org/uploads/default/original/2X/5/5ac973ff4302e69269667e09e67d850c0b628c7a.jpeg" class="thumbnail" width="690" height="255"></div>
+
+<div class="title-wrapper">
+  <h3><a href="https://forums.whonix.org/t/security-dsa-6607-1-cve-2026-109518-apt-security-update-man-in-the-middle-arbitrary-code-execution/23695" target="_blank" rel="noopener">[SECURITY] [DSA 6607-1] [CVE-2026-109518] apt security update -...</a></h3>
+  <div class="topic-category">
+      <span class="badge-wrapper bullet">
+        <span class="badge-category-bg" style="background-color: #8C6238;"></span>
+        <span class="badge-category clear-badge">
+          <span class="category-name">Support</span>
+        </span>
+      </span>
+  </div>
+</div>
+
+  <p>Was Whonix affected? Relays? I would post links to release notes but the forum won’t let me.  Max Justicz discovered a vulnerability in the APT package manager. APT can merge two different package downloads after an HTTP redirect gives them the...</p>
+
+  <p>
+    <span class="label1">Reading time: 1 min 🕑</span>
+      <span class="label2">Likes: 5 ❤</span>
+  </p>
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<aside class="onebox discoursetopic" data-onebox-src="https://forums.whonix.org/t/security-dsa-6607-1-cve-2026-109518-apt-security-update-man-in-the-middle-arbitrary-code-execution/23695/6">
+  <header class="source">
+      <img src="https://forums.whonix.org/uploads/default/optimized/2X/3/37fe81e592143b0c01c9656c44069b4bfdd3990e_2_32x32.ico" class="site-icon" alt="" width="32" height="32">
+
+      <a href="https://forums.whonix.org/t/security-dsa-6607-1-cve-2026-109518-apt-security-update-man-in-the-middle-arbitrary-code-execution/23695/6" target="_blank" rel="noopener" title="09:18AM - 06 November 2026">Whonix Forum – 6 Nov 26</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/255;"><img src="https://forums.whonix.org/uploads/default/original/2X/5/5ac973ff4302e69269667e09e67d850c0b628c7a.jpeg" class="thumbnail" width="690" height="255"></div>
+
+<div class="title-wrapper">
+  <h3><a href="https://forums.whonix.org/t/security-dsa-6607-1-cve-2026-109518-apt-security-update-man-in-the-middle-arbitrary-code-execution/23695/6" target="_blank" rel="noopener">[SECURITY] [DSA 6607-1] [CVE-2026-109518] apt security update -...</a></h3>
+  <div class="topic-category">
+      <span class="badge-wrapper bullet">
+        <span class="badge-category-bg" style="background-color: #8C6238;"></span>
+        <span class="badge-category clear-badge">
+          <span class="category-name">Support</span>
+        </span>
+      </span>
+  </div>
+</div>
+
+  <p>Non-Qubes version 18.2.4.3 has the fix included, uploaded and download links updated.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>Same is applicable for Kicksecure.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/kicksecure-18-2-4-2-point-release/1869#post_3</link>
+        <pubDate>Fri, 06 Nov 2026 09:20:53 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5715</guid>
+      </item>
+      <item>
+        <title>Calamares 3.3.14 segfault during manual partitioning (Lenovo Slim Pro X 14ARH7 / Ryzen 9 6900HS)</title>
+        <dc:creator><![CDATA[@kicksecure.jr6xp]]></dc:creator>
+        <description><![CDATA[ <p>Thx for the quick response. Yeah, the ai probably summarized somewhat off. i created about an the root, a new efi, and the boot like in the instructions on installing. I’ll try the wihtout the ventoy and let you know!</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/calamares-3-3-14-segfault-during-manual-partitioning-lenovo-slim-pro-x-14arh7-ryzen-9-6900hs/1874#post_3</link>
+        <pubDate>Fri, 06 Nov 2026 00:37:40 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5714</guid>
+      </item>
+      <item>
+        <title>Calamares 3.3.14 segfault during manual partitioning (Lenovo Slim Pro X 14ARH7 / Ryzen 9 6900HS)</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <aside class="quote no-group" data-username="kicksecure.jr6xp" data-post="1" data-topic="1874">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/k/9e8a1a/48.png" class="avatar"> kicksecure.jr6xp:</div>
+<blockquote>
+<ul>
+<li>Boot method: Ventoy USB</li>
+</ul>
+</blockquote>
+</aside>
+<p>This might be a problem. Try using one of the USB drive preparation methods documented here:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.kicksecure.com/wiki/ISO#2_Write_the_ISO_to_USB">
+  <header class="source">
+      <img src="https://www.kicksecure.com/favicon.svg?hsversion-headscript-replacement-by-server=1&amp;hsversion_from_server_replacement_unixtime=1793867417" class="site-icon" alt="" width="40" height="40">
+
+      <a href="https://www.kicksecure.com/wiki/ISO#2_Write_the_ISO_to_USB" target="_blank" rel="noopener" title="06:06PM - 15 May 2026">Kicksecure – 15 May 26</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://www.kicksecure.com/wiki/ISO#2_Write_the_ISO_to_USB" target="_blank" rel="noopener">2 Write the ISO to USB - Kicksecure Live ISO (via USB) and Installation</a></h3>
+
+  <p>Kicksecure Installation Guide. This guide will help you download the ISO image, create your bootable media, and install Kicksecure on your computer.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>After doing that, try to install again and see if you get better results.</p>
+<aside class="quote no-group quote-modified" data-username="kicksecure.jr6xp" data-post="1" data-topic="1874">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/k/9e8a1a/48.png" class="avatar"> kicksecure.jr6xp:</div>
+<blockquote>
+<p>Starting job “Create new 80000MiB partition on /dev/nvme0n1” (5 / 33) /usr/bin/install-host-calamares-wrapper: line 31: Segmentation fault (core dumped) calamares -D8 ## ERROR detected! ## BASH_COMMAND: sudo --non-interactive --preserve-env install-host-calamares-wrapper ## Please report this bug!</p>
+</blockquote>
+</aside>
+<p>There’s a chance you’re running into <a href="https://github.com/Kicksecure/security-misc/pull/218#issuecomment-2351143021">this bug</a>, which only affects some hardware. If using an alternate flashing method doesn’t work, use the technique documented here to remove the <code>gather_data_sampling=force</code> kernel parameter while booting the live ISO:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.kicksecure.com/wiki/Grub#Temporary_Kernel_Boot_Parameter_Change">
+  <header class="source">
+      <img src="https://www.kicksecure.com/favicon.svg?hsversion-headscript-replacement-by-server=1&amp;hsversion_from_server_replacement_unixtime=1793867417" class="site-icon" alt="" width="40" height="40">
+
+      <a href="https://www.kicksecure.com/wiki/Grub#Temporary_Kernel_Boot_Parameter_Change" target="_blank" rel="noopener" title="07:25AM - 13 May 2026">Kicksecure – 13 May 26</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/430;"><img src="https://www.kicksecure.com/w/images/7/7e/Live-mode-promo.jpg?version=74f76110a32f37836677f4609a5c6551" class="thumbnail" alt="" width="690" height="431"></div>
+
+<h3><a href="https://www.kicksecure.com/wiki/Grub#Temporary_Kernel_Boot_Parameter_Change" target="_blank" rel="noopener">Temporary Kernel Boot Parameter Change - grub bootloader Configuration Changes</a></h3>
+
+  <p>Kernel Boot Parameter Changes</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<aside class="quote no-group" data-username="kicksecure.jr6xp" data-post="1" data-topic="1874">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/k/9e8a1a/48.png" class="avatar"> kicksecure.jr6xp:</div>
+<blockquote>
+<ol start="3">
+<li>Create new partitions in existing free space (~96GB): ext4 <code>/boot</code> (5GB), LUKS2 root (80GB), fat32 ESP (10GB), plus a small swap; existing ESP assigned to <code>/boot/efi</code> (not reformatted)</li>
+</ol>
+</blockquote>
+</aside>
+<p>This is a bit self-contradictory; your partition sizes sum up to about 96 GB but you say you’re both creating an EFI system partition and that you’re reusing an old one. Which is it?</p>
+<p>(Also, 10 GB is <em>massive</em> for an EFI system partition… Kicksecure’s is 300 MB by default and even that’s mostly unused.)</p>
+<p>Given your partition sizes, it looks like you’re using manual partitioning. If neither of the above fixes work, please list step by step exactly which buttons you click and in what order to create the manual partitioning layout you’re using, as this will probably be necessary to reproduce the issue, and we might notice something you’re clicking that’s incorrect. Screenshots would also be useful. Manual partitioning is rather fiddly and easy to get wrong.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/calamares-3-3-14-segfault-during-manual-partitioning-lenovo-slim-pro-x-14arh7-ryzen-9-6900hs/1874#post_2</link>
+        <pubDate>Fri, 06 Nov 2026 00:23:33 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5713</guid>
+      </item>
+      <item>
+        <title>Calamares 3.3.14 segfault during manual partitioning (Lenovo Slim Pro X 14ARH7 / Ryzen 9 6900HS)</title>
+        <dc:creator><![CDATA[@kicksecure.jr6xp]]></dc:creator>
+        <description><![CDATA[ <p>AI helped a bit in identifying this. Am i only supposed to do full disk erasure? thx!</p>
+<p><strong>Environment</strong></p>
+<ul>
+<li>ISO: Kicksecure-LXQt-18.2.4.2.Intel_AMD64.iso (OpenPGP-verified)</li>
+<li>Boot method: Ventoy USB, GRUB → “LIVE Mode | SYSMAINT Session” → Install System</li>
+<li>Hardware: Lenovo Slim Pro X 14ARH7, AMD Ryzen 9 6900HS (Rembrandt), Samsung PM9A1 1TB NVMe + Nividia igpu</li>
+<li>Target disk already contains another Linux install (Ubuntu) with existing ESP; installing into unallocated free space</li>
+</ul>
+<p><strong>Steps to reproduce</strong></p>
+<ol>
+<li>Launch installer from live session</li>
+<li>Manual partitioning on <code>/dev/nvme0n1</code></li>
+<li>Create new partitions in existing free space (~96GB): ext4 <code>/boot</code> (5GB), LUKS2 root (80GB), fat32 ESP (10GB), plus a small swap; existing ESP assigned to <code>/boot/efi</code> (not reformatted)</li>
+<li>Begin install</li>
+</ol>
+<p><strong>Result (100% reproducible, 3/3 attempts)</strong></p>
+<p><code>Starting job "Create new 80000MiB partition on /dev/nvme0n1" (5 / 33) /usr/bin/install-host-calamares-wrapper: line 31: Segmentation fault (core dumped) calamares -D8 ## ERROR detected! ## BASH_COMMAND: sudo --non-interactive --preserve-env install-host-calamares-wrapper ## Please report this bug! </code></p>
+<p>The crash occurs at the first partition-creation job, before any partition modifications complete. No error popup from the GUI — only the terminal wrapper output. After the crash the live desktop also exhibits intermittent UI stalls.</p>
+<p><strong>Additional info</strong></p>
+<ul>
+<li><code>session.log</code> and the complete install-host output available on request</li>
+<li>Calamares reports: version 3.3.14, Qt 6.8.2, backend plugin “pmsfdiskbackendplugin”</li>
+</ul> ]]></description>
+        <link>https://forums.kicksecure.com/t/calamares-3-3-14-segfault-during-manual-partitioning-lenovo-slim-pro-x-14arh7-ryzen-9-6900hs/1874#post_1</link>
+        <pubDate>Thu, 05 Nov 2026 23:01:07 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5712</guid>
+      </item>
+      <item>
+        <title>How to verify running Kicksecure version?</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>I’m not sure how this could be done in a way that is particularly valuable. Knowing the build version you are effectively running might be useful to ensure you aren’t missing updates, but embedding the latest point release version into a package won’t do that, all it will do is tell you that you have a new enough version of that specific package installed. The best way to tell if you have all updates installed is to run <code>systemcheck</code>, which will tell you if you have Kicksecure repos enabled and if there are any updates available. If you have Kicksecure repos enabled and there are no updates available, then you have everything installed and don’t need to worry (unless of course you’re running an EOL major version of Kicksecure). I’m not sure what other use an updating build version number would have.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-verify-running-kicksecure-version/1872#post_6</link>
+        <pubDate>Wed, 04 Nov 2026 00:07:00 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5711</guid>
+      </item>
+      <item>
+        <title>How to verify running Kicksecure version?</title>
+        <dc:creator><![CDATA[@user4023]]></dc:creator>
+        <description><![CDATA[ <p>Or, alternatively, the minor version is also listed in /etc/kicksecure_version (currently only major version listed)</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-verify-running-kicksecure-version/1872#post_5</link>
+        <pubDate>Tue, 03 Nov 2026 13:49:28 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5710</guid>
+      </item>
+      <item>
+        <title>Kicksecure 18.2.4.2 - Point Release!</title>
+        <dc:creator><![CDATA[@Patrick]]></dc:creator>
+        <description><![CDATA[ <aside class="onebox allowlistedgeneric" data-onebox-src="https://www.linkedin.com/posts/uladzislau-hryharovich-6220a1338_cybersecurity-infosec-vulnerability-share-7520200499598344192-SKnw/">
+  <header class="source">
+      <img src="https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7aqj8e1x2rzsrca" class="site-icon" alt="" width="64" height="64">
+
+      <a href="https://www.linkedin.com/posts/uladzislau-hryharovich-6220a1338_cybersecurity-infosec-vulnerability-share-7520200499598344192-SKnw/" target="_blank" rel="noopener">LinkedIn</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:690/367;"><img src="https://media.licdn.com/dms/image/v2/D4D22AQGBI6EaEs1ofw/feedshare-shrink_800/B4DaF0egMpGYAg-/0/1792955515958?e=2147483647&amp;v=beta&amp;t=S-KGCzqThdn-Z4mKAenOZj056OlZ7hQzFcuyhEqS8N0" class="thumbnail" alt="" width="690" height="367"></div>
+
+<h3><a href="https://www.linkedin.com/posts/uladzislau-hryharovich-6220a1338_cybersecurity-infosec-vulnerability-share-7520200499598344192-SKnw/" target="_blank" rel="noopener">#cybersecurity #infosec #vulnerability #vulnerabilityresearch...</a></h3>
+
+  <p>My first 0-day or how reading shell scripts turned into root. 🐚
+
+A few weeks ago I was digging through the source code of Whonix 18 / Kicksecure 18, a privacy-focused Linux distribution that routes everything over Tor. A small helper service runs as...</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+ ]]></description>
+        <link>https://forums.kicksecure.com/t/kicksecure-18-2-4-2-point-release/1869#post_2</link>
+        <pubDate>Tue, 03 Nov 2026 13:35:41 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5709</guid>
+      </item>
+      <item>
+        <title>How to verify running Kicksecure version?</title>
+        <dc:creator><![CDATA[@Fire]]></dc:creator>
+        <description><![CDATA[ <p>It would be nice to simply have a GUI app which simply shows the installed Kicksecure version similar to the Ubuntu version installed in Ubuntu or like in Tor browser where you could select about Tor Browser which shows its version. Right now if you search for Kicksecure in the start menu the setup wizard distribution shows up which is okay but in addition it should also shows a result called Kicksecure or Whonix which shows the installed version depending on the OS it is running.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-verify-running-kicksecure-version/1872#post_4</link>
+        <pubDate>Tue, 03 Nov 2026 07:40:16 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5707</guid>
+      </item>
+      <item>
+        <title>Emerg-shutdown not showing any messages at shutdown? (18.0.8.7 Feedback)</title>
+        <dc:creator><![CDATA[@spartack]]></dc:creator>
+        <description><![CDATA[ <p>Perfect, thanks</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/emerg-shutdown-not-showing-any-messages-at-shutdown-18-0-8-7-feedback/1488#post_11</link>
+        <pubDate>Mon, 02 Nov 2026 18:31:07 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5706</guid>
+      </item>
+      <item>
+        <title>Emerg-shutdown not showing any messages at shutdown? (18.0.8.7 Feedback)</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <aside class="quote no-group" data-username="spartack" data-post="9" data-topic="1488">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/spartack/48/232_2.png" class="avatar"> spartack:</div>
+<blockquote>
+<p>Ensure shutdown will just trigger the kernel to cut the power without waiting any service to be closed, similar to unplug the computer from the grid, this is what I have understood from the documentation.</p>
+</blockquote>
+</aside>
+<p>That’s correct. I can update the docs to be a bit more clear on that.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/emerg-shutdown-not-showing-any-messages-at-shutdown-18-0-8-7-feedback/1488#post_10</link>
+        <pubDate>Mon, 02 Nov 2026 18:20:56 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5705</guid>
+      </item>
+      <item>
+        <title>Emerg-shutdown not showing any messages at shutdown? (18.0.8.7 Feedback)</title>
+        <dc:creator><![CDATA[@spartack]]></dc:creator>
+        <description><![CDATA[ <aside class="quote no-group" data-username="arraybolt3" data-post="8" data-topic="1488">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/arraybolt3/48/88_2.png" class="avatar"> arraybolt3:</div>
+<blockquote>
+<p>systemd tries to make sure everything it tracks is killed before issuing a reboot syscall. If a process is stuck in a kernel thread and won’t respond to even SIGKILL, it will simply hang forever waiting for it to respond. emerg-shutdown on the other hand just issues a reboot syscall when it decides the system should be shut down, triggering the kernel to cut power to the device regardless of what may or may not be hung.</p>
+</blockquote>
+</aside>
+<p>It may be good to be documented in the docs, I tried but I think I have no permissions to modify that page.</p>
+<p>As the options available <a href="https://github.com/Kicksecure/security-misc/blob/9535bf8e9c37bb65d1b4cabb39b7f6bc5ee9f29f/usr/src/security-misc/emerg-shutdown.c%23security-misc-shared#L291" class="inline-onebox" rel="noopener nofollow ugc">security-misc/usr/src/security-misc/emerg-shutdown.c#security-misc-shared at 9535bf8e9c37bb65d1b4cabb39b7f6bc5ee9f29f · Kicksecure/security-misc · GitHub</a></p>
+<p>Anyway, after reviewing the thread and the documentation I think I confused the use case of the variable <code>ENSURE_SHUTDOWN_TIMEOUT=30</code> available in the configuration file <code>/etc/security-misc/emerg-shutdown/30_security_misc.conf</code>. Ensure shutdown will just trigger the kernel to cut the power without waiting any service to be closed, similar to unplug the computer from the grid, this is what I have understood from the documentation.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/emerg-shutdown-not-showing-any-messages-at-shutdown-18-0-8-7-feedback/1488#post_9</link>
+        <pubDate>Mon, 02 Nov 2026 13:40:34 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5704</guid>
+      </item>
+      <item>
+        <title>Random black screen with white ‘login’ prompt repeatedly appearing whilst using VM</title>
+        <dc:creator><![CDATA[@zzgg]]></dc:creator>
+        <description><![CDATA[ <p>Ended up switching to DaturaOS. Haven’t encountered the same issue in over a week-Looks like I’m in the clear.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/random-black-screen-with-white-login-prompt-repeatedly-appearing-whilst-using-vm/1855?page=2#post_26</link>
+        <pubDate>Mon, 02 Nov 2026 08:08:18 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5703</guid>
+      </item>
+      <item>
+        <title>How to verify running Kicksecure version?</title>
+        <dc:creator><![CDATA[@user4023]]></dc:creator>
+        <description><![CDATA[ <p>Thanx for the link.</p>
+<p>Cheers,</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-verify-running-kicksecure-version/1872#post_3</link>
+        <pubDate>Sun, 01 Nov 2026 17:05:11 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5702</guid>
+      </item>
+      <item>
+        <title>How to verify running Kicksecure version?</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>This page may be helpful:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.kicksecure.com/wiki/Point_Release">
+  <header class="source">
+      <img src="https://www.kicksecure.com/favicon.svg?hsversion-headscript-replacement-by-server=1&amp;hsversion_from_server_replacement_unixtime=1793349013" class="site-icon" alt="" width="151" height="151">
+
+      <a href="https://www.kicksecure.com/wiki/Point_Release" target="_blank" rel="noopener" title="07:24AM - 13 May 2026">Kicksecure – 13 May 26</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:332/500;"><img src="https://www.kicksecure.com/w/images/7/73/Pointrelease213123.jpg?version=b20065b9417eb9cb83a80ae275b46dbc" class="thumbnail" alt="" width="332" height="500"></div>
+
+<h3><a href="https://www.kicksecure.com/wiki/Point_Release" target="_blank" rel="noopener">Point Release</a></h3>
+
+  <p>What is a Point Release?</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<blockquote>
+<p>Installing any version of Kicksecure 18 and fully updating it leads to a system which is (<a href="https://www.kicksecure.com/wiki/Operating_System_Software_and_Updates#Update_vs_Image_Re-Installation" title="Operating System Software and Updates">mostly</a>) identical to installing a Kicksecure point release.</p>
+<p>If the Kicksecure installation is <a href="https://www.kicksecure.com/wiki/Update" title="Update">updated</a>, no further action is required.</p>
+</blockquote> ]]></description>
+        <link>https://forums.kicksecure.com/t/how-to-verify-running-kicksecure-version/1872#post_2</link>
+        <pubDate>Fri, 30 Oct 2026 23:02:38 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5701</guid>
+      </item>
+      <item>
+        <title>Emerg-shutdown not showing any messages at shutdown? (18.0.8.7 Feedback)</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <aside class="quote no-group" data-username="spartack" data-post="7" data-topic="1488">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/spartack/48/232_2.png" class="avatar"> spartack:</div>
+<blockquote>
+<p>If a service stuck the shutdown, how is the process to terminate it?</p>
+</blockquote>
+</aside>
+<p>systemd tries to make sure everything it tracks is killed before issuing a reboot syscall. If a process is stuck in a kernel thread and won’t respond to even SIGKILL, it will simply hang forever waiting for it to respond. emerg-shutdown on the other hand just issues a reboot syscall when it decides the system should be shut down, triggering the kernel to cut power to the device regardless of what may or may not be hung.</p>
+<aside class="quote no-group" data-username="spartack" data-post="7" data-topic="1488">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/spartack/48/232_2.png" class="avatar"> spartack:</div>
+<blockquote>
+<p>As I understand for the configuration file, systemd timeout will try to terminate the process before the emerg-shutdown timeout arrive, right?</p>
+</blockquote>
+</aside>
+<p>Yes. Reducing the DefaultTimeoutStopSec will make systemd resort to force-killing everything during shutdown sooner than it would otherwise. If it manages to do that and get to issuing a reboot syscall before emerg-shutdown gets there, the kernel settings will wipe the RAM of killed processes during shutdown.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/emerg-shutdown-not-showing-any-messages-at-shutdown-18-0-8-7-feedback/1488#post_8</link>
+        <pubDate>Fri, 30 Oct 2026 21:38:30 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5700</guid>
+      </item>
+  </channel>
+</rss>
