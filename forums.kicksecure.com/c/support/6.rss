@@ -5,8 +5,83 @@
     <link>https://forums.kicksecure.com/c/support/6</link>
     <description>Topics in the &#39;Support&#39; category User &lt;a href=&quot;https://www.kicksecure.com/wiki/Support&quot;&gt;support&lt;/a&gt; for the Kicksecure operating system.</description>
     
-      <lastBuildDate>Mon, 07 Dec 2026 17:25:17 +0000</lastBuildDate>
+      <lastBuildDate>Tue, 08 Dec 2026 09:53:40 +0000</lastBuildDate>
       <atom:link href="https://forums.kicksecure.com/c/support/6.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Trouble booting Kicksecure ISO on a USB drive (NVIDIA)</title>
+          <dc:creator><![CDATA[vmvirstpk]]></dc:creator>
+          <category>Support</category>
+          <description><![CDATA[
+            <p>Hello, I have a laptop with RTX 3070 mobile and Intel Graphics. I’m trying to boot the Kicksecure ISO from a USB drive and run its installer.</p>
+<p>The ISO only boots for me if I edit its GRUB entry and add <code>nomodeset</code>. The installer is graphical, but I can’t get the graphical session working so I can’t start Calamares installer.</p>
+<p>Earlier, I tried booting with Nouveau disabled and with <code>nouveau.noaccel=1</code>, neither worked. It always powers off automatically when booting unless I boot with <code>nomodeset</code></p>
+<p>Is there a supported way to get the graphical session working live USB installer?</p>
+<p>Edit:</p>
+<aside class="quote quote-modified" data-post="1" data-topic="1798">
+  <div class="title">
+    <div class="quote-controls"></div>
+    <img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/w/35a633/48.png" class="avatar">
+    <div class="quote-title__text-content">
+      <a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798">Issue installing KS on NovaCustom laptop</a> <a class="badge-category__wrapper " href="https://forums.kicksecure.com/c/support/6"><span data-category-id="6" style="--category-badge-color: #0088CC; --category-badge-text-color: #FFFFFF;" data-drop-close="true" class="badge-category --style-square "><span class="badge-category__name">Support</span></span></a>
+    </div>
+  </div>
+  <blockquote>
+    Try as I might, I am unable to install from usb kicksecure on a Nova Custom V56 (dasharo coreboot firmware with UEFI). 
+The system will boot from the USB and reach the KS menu options however will go no farther after selecting any option and simply reboots without presenting any errors. 
+I have tried the following: 
+
+testing usb on other systems. (no issue installing on other devices)
+modifying the boot parameters according to the kicksecure troubleshooting wiki to see if anything is stopping th…
+  </blockquote>
+</aside>
+
+<aside class="quote no-group quote-modified" data-username="arraybolt3" data-post="2" data-topic="1798">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/arraybolt3/48/88_2.png" class="avatar"><a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798/2">Issue installing KS on NovaCustom laptop</a></div>
+<blockquote>
+<aside class="quote no-group" data-username="wheelofdoom" data-post="1" data-topic="1798">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/w/35a633/48.png" class="avatar"><a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798/1">Issue installing KS on NovaCustom laptop</a></div>
+<blockquote>
+<p>The system will boot from the USB and reach the KS menu options however will go no farther after selecting any option and simply reboots without presenting any errors.</p>
+</blockquote>
+</aside>
+<p>This sounds like it is most likely the result of panic-on-oops (which kernel panics and restarts the system if an OOPS or WARN occurs). We enable it as a security feature, but it can do annoying things like this. See:</p>
+</blockquote>
+</aside>
+<aside class="quote no-group" data-username="arraybolt3" data-post="2" data-topic="1798">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/arraybolt3/48/88_2.png" class="avatar"><a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798/2">Issue installing KS on NovaCustom laptop</a></div>
+<blockquote>
+<p>(I.e., select your desired boot mode, hit <code>e</code>, move your cursor to the end of the <code>linux</code> line, and append <code>panic-on-oops=0</code> to the line. Then press Ctrl+X to boot.)</p>
+</blockquote>
+</aside>
+<p>I found this issue where <a class="mention" href="https://forums.kicksecure.com/u/wheelofdoom">@wheelofdoom</a> describes having exactly the same problem. Booting with <code>panic-on-oops=0</code> didn’t fix it for me.</p>
+<p>I looked up the laptop the user mentions to have the problem on:</p>
+<aside class="quote no-group" data-username="wheelofdoom" data-post="1" data-topic="1798">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/w/35a633/48.png" class="avatar"><a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798/1">Issue installing KS on NovaCustom laptop</a></div>
+<blockquote>
+<p>Nova Custom V56</p>
+</blockquote>
+</aside>
+<p><strong>That model can optionally come with an Nvidia GPU.</strong></p>
+<p>So I guess more people are experiencing the same problem.</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://forums.kicksecure.com/t/trouble-booting-kicksecure-iso-on-a-usb-drive-nvidia/1894">Read full topic</a></p>
+          ]]></description>
+          <link>https://forums.kicksecure.com/t/trouble-booting-kicksecure-iso-on-a-usb-drive-nvidia/1894</link>
+          <pubDate>Tue, 08 Dec 2026 09:53:40 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">forums.kicksecure.com-topic-1894</guid>
+          <source url="https://forums.kicksecure.com/t/trouble-booting-kicksecure-iso-on-a-usb-drive-nvidia/1894.rss">Trouble booting Kicksecure ISO on a USB drive (NVIDIA)</source>
+        </item>
         <item>
           <title>Linux header update now failing boot on 2 USBs</title>
           <dc:creator><![CDATA[gavin.smith58]]></dc:creator>
@@ -853,28 +928,6 @@ tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty1.service</p>
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">forums.kicksecure.com-topic-1841</guid>
           <source url="https://forums.kicksecure.com/t/does-whonix-still-run-in-kicksecure/1841.rss">Does whonix still run in Kicksecure?</source>
-        </item>
-        <item>
-          <title>“Failed to start systemd-fsck-root.service”</title>
-          <dc:creator><![CDATA[Softcs]]></dc:creator>
-          <category>Support</category>
-          <description><![CDATA[
-            <p>I booted Kicksecure from a USB drive, and it worked a couple of times before displaying this error:</p>
-<blockquote>
-<p>“Failed to start systemd-fsck-root.service”</p>
-</blockquote>
-<p>The error prevents the system from booting and also mentions a file-system check involving the UUID.</p>
-<p>Fortunately, there’s nothing important stored on the system, so I’m not too concerned about data loss. What should I do next?</p>
-            <p><small>26 posts - 2 participants</small></p>
-            <p><a href="https://forums.kicksecure.com/t/failed-to-start-systemd-fsck-root-service/1840">Read full topic</a></p>
-          ]]></description>
-          <link>https://forums.kicksecure.com/t/failed-to-start-systemd-fsck-root-service/1840</link>
-          <pubDate>Thu, 27 Aug 2026 17:14:13 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">forums.kicksecure.com-topic-1840</guid>
-          <source url="https://forums.kicksecure.com/t/failed-to-start-systemd-fsck-root-service/1840.rss">“Failed to start systemd-fsck-root.service”</source>
         </item>
   </channel>
 </rss>
