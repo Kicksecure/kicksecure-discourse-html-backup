@@ -5,6 +5,81 @@
     <link>https://forums.kicksecure.com</link>
     <description>Latest posts</description>
       <item>
+        <title>Trouble booting Kicksecure ISO on a USB drive (NVIDIA)</title>
+        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
+        <description><![CDATA[ <p>Does your BIOS have an option to disable the NVIDIA GPU and use only the Intel GPU? If so, that might be an acceptable workaround, at least long enough to get the OS installed.</p>
+<p>Once the OS is installed, you can turn off panic-on-oops from within sysmaint mode, then potentially be able to start using the NVIDIA GPU again.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/trouble-booting-kicksecure-iso-on-a-usb-drive-nvidia/1894#post_2</link>
+        <pubDate>Tue, 08 Dec 2026 17:40:15 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5779</guid>
+      </item>
+      <item>
+        <title>Trouble booting Kicksecure ISO on a USB drive (NVIDIA)</title>
+        <dc:creator><![CDATA[@vmvirstpk]]></dc:creator>
+        <description><![CDATA[ <p>Hello, I have a laptop with RTX 3070 mobile and Intel Graphics. I’m trying to boot the Kicksecure ISO from a USB drive and run its installer.</p>
+<p>The ISO only boots for me if I edit its GRUB entry and add <code>nomodeset</code>. The installer is graphical, but I can’t get the graphical session working so I can’t start Calamares installer.</p>
+<p>Earlier, I tried booting with Nouveau disabled and with <code>nouveau.noaccel=1</code>, neither worked. It always powers off automatically when booting unless I boot with <code>nomodeset</code></p>
+<p>Is there a supported way to get the graphical session working live USB installer?</p>
+<p>Edit:</p>
+<aside class="quote quote-modified" data-post="1" data-topic="1798">
+  <div class="title">
+    <div class="quote-controls"></div>
+    <img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/w/35a633/48.png" class="avatar">
+    <div class="quote-title__text-content">
+      <a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798">Issue installing KS on NovaCustom laptop</a> <a class="badge-category__wrapper " href="https://forums.kicksecure.com/c/support/6"><span data-category-id="6" style="--category-badge-color: #0088CC; --category-badge-text-color: #FFFFFF;" data-drop-close="true" class="badge-category --style-square "><span class="badge-category__name">Support</span></span></a>
+    </div>
+  </div>
+  <blockquote>
+    Try as I might, I am unable to install from usb kicksecure on a Nova Custom V56 (dasharo coreboot firmware with UEFI). 
+The system will boot from the USB and reach the KS menu options however will go no farther after selecting any option and simply reboots without presenting any errors. 
+I have tried the following: 
+
+testing usb on other systems. (no issue installing on other devices)
+modifying the boot parameters according to the kicksecure troubleshooting wiki to see if anything is stopping th…
+  </blockquote>
+</aside>
+
+<aside class="quote no-group quote-modified" data-username="arraybolt3" data-post="2" data-topic="1798">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/arraybolt3/48/88_2.png" class="avatar"><a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798/2">Issue installing KS on NovaCustom laptop</a></div>
+<blockquote>
+<aside class="quote no-group" data-username="wheelofdoom" data-post="1" data-topic="1798">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/w/35a633/48.png" class="avatar"><a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798/1">Issue installing KS on NovaCustom laptop</a></div>
+<blockquote>
+<p>The system will boot from the USB and reach the KS menu options however will go no farther after selecting any option and simply reboots without presenting any errors.</p>
+</blockquote>
+</aside>
+<p>This sounds like it is most likely the result of panic-on-oops (which kernel panics and restarts the system if an OOPS or WARN occurs). We enable it as a security feature, but it can do annoying things like this. See:</p>
+</blockquote>
+</aside>
+<aside class="quote no-group" data-username="arraybolt3" data-post="2" data-topic="1798">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/arraybolt3/48/88_2.png" class="avatar"><a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798/2">Issue installing KS on NovaCustom laptop</a></div>
+<blockquote>
+<p>(I.e., select your desired boot mode, hit <code>e</code>, move your cursor to the end of the <code>linux</code> line, and append <code>panic-on-oops=0</code> to the line. Then press Ctrl+X to boot.)</p>
+</blockquote>
+</aside>
+<p>I found this issue where <a class="mention" href="https://forums.kicksecure.com/u/wheelofdoom">@wheelofdoom</a> describes having exactly the same problem. Booting with <code>panic-on-oops=0</code> didn’t fix it for me.</p>
+<p>I looked up the laptop the user mentions to have the problem on:</p>
+<aside class="quote no-group" data-username="wheelofdoom" data-post="1" data-topic="1798">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/letter_avatar_proxy/v4/letter/w/35a633/48.png" class="avatar"><a href="https://forums.kicksecure.com/t/issue-installing-ks-on-novacustom-laptop/1798/1">Issue installing KS on NovaCustom laptop</a></div>
+<blockquote>
+<p>Nova Custom V56</p>
+</blockquote>
+</aside>
+<p><strong>That model can optionally come with an Nvidia GPU.</strong></p>
+<p>So I guess more people are experiencing the same problem.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/trouble-booting-kicksecure-iso-on-a-usb-drive-nvidia/1894#post_1</link>
+        <pubDate>Tue, 08 Dec 2026 09:53:40 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5777</guid>
+      </item>
+      <item>
         <title>Linux header update now failing boot on 2 USBs</title>
         <dc:creator><![CDATA[@gavin.smith58]]></dc:creator>
         <description><![CDATA[ <p>Hi, I updated kicksecure linux headers today on a USB which has been running for months, removed the old stuff and rebooted. Got the splash screen. If I choose first or second option I don’t get image and ram load messages and decryption option. Just blinking dash.</p>
@@ -1218,22 +1293,6 @@ A few weeks ago I was digging through the source code of Whonix 18 / Kicksecure 
         <link>https://forums.kicksecure.com/t/kicksecure-18-2-4-2-point-release/1869#post_2</link>
         <pubDate>Tue, 03 Nov 2026 13:35:41 +0000</pubDate>
         <guid isPermaLink="false">forums.kicksecure.com-post-5709</guid>
-      </item>
-      <item>
-        <title>How to verify running Kicksecure version?</title>
-        <dc:creator><![CDATA[@Fire]]></dc:creator>
-        <description><![CDATA[ <p>It would be nice to simply have a GUI app which simply shows the installed Kicksecure version similar to the Ubuntu version installed in Ubuntu or like in Tor browser where you could select about Tor Browser which shows its version. Right now if you search for Kicksecure in the start menu the setup wizard distribution shows up which is okay but in addition it should also shows a result called Kicksecure or Whonix which shows the installed version depending on the OS it is running.</p> ]]></description>
-        <link>https://forums.kicksecure.com/t/how-to-verify-running-kicksecure-version/1872#post_4</link>
-        <pubDate>Tue, 03 Nov 2026 07:40:16 +0000</pubDate>
-        <guid isPermaLink="false">forums.kicksecure.com-post-5707</guid>
-      </item>
-      <item>
-        <title>Emerg-shutdown not showing any messages at shutdown? (18.0.8.7 Feedback)</title>
-        <dc:creator><![CDATA[@spartack]]></dc:creator>
-        <description><![CDATA[ <p>Perfect, thanks</p> ]]></description>
-        <link>https://forums.kicksecure.com/t/emerg-shutdown-not-showing-any-messages-at-shutdown-18-0-8-7-feedback/1488#post_11</link>
-        <pubDate>Mon, 02 Nov 2026 18:31:07 +0000</pubDate>
-        <guid isPermaLink="false">forums.kicksecure.com-post-5706</guid>
       </item>
   </channel>
 </rss>
