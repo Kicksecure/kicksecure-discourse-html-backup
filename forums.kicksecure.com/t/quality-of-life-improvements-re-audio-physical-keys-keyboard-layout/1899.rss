@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Quality of life improvements re: audio, physical keys, keyboard layout</title>
+    <link>https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899</link>
+    <description>Hi, migrating from Linux Mint.
+
+The keyboard I use has three physical buttons that controlled audio on Mint, without any need for config. I suppose this could be a BIOS issue, but I suspect not? I haven&#39;t been able to get any indication, however, that Kicksecure is reading the input when I use the xev tool in the terminal.
+
+I could live with this if there&#39;s any other kind of way to configure some kind of mute shortcut on the keyboard, but I got a bit over my head looking at the documentation.
+
+Finally... I use a specific keyboard layout, French (Canada), which does not appear to be in the list by default? Is that going to be a feature request, or is there some kind of (hopefully not too insane) way to get it set up?
+
+Thanks for any help.</description>
+    
+    <lastBuildDate>Fri, 18 Dec 2026 18:40:42 +0000</lastBuildDate>
+    <category>Support</category>
+    <atom:link href="https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899.rss" rel="self" type="application/rss+xml" />
+      <item>
+        <title>Quality of life improvements re: audio, physical keys, keyboard layout</title>
+        <dc:creator><![CDATA[osgood477308]]></dc:creator>
+        <description><![CDATA[
+            <p>Thanks very much. I’ll put it to the test a bit later today.</p>
+          <p><a href="https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899/3">Read full topic</a></p>
+        ]]></description>
+        <link>https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899/3</link>
+        <pubDate>Fri, 18 Dec 2026 18:40:42 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-1899-3</guid>
+        <source url="https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899.rss">Quality of life improvements re: audio, physical keys, keyboard layout</source>
+      </item>
+      <item>
+        <title>Quality of life improvements re: audio, physical keys, keyboard layout</title>
+        <dc:creator><![CDATA[arraybolt3]]></dc:creator>
+        <description><![CDATA[
+            <aside class="quote no-group" data-username="osgood477308" data-post="1" data-topic="1899">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/osgood477308/48/257_2.png" class="avatar"> osgood477308:</div>
+<blockquote>
+<p>I haven’t been able to get any indication, however, that Kicksecure is reading the input when I use the xev tool in the terminal.</p>
+</blockquote>
+</aside>
+<p>xev I believe is X11-specific, whereas Kicksecure uses Wayland. <code>evtest</code> is more likely to show you what you’re looking for.</p>
+<p>Configuring keyboard shortcuts unfortunately requires modifying labwc’s configuration (labwc is the Wayland display server we use). The documentation is dense and the configuration file is XML-based, but if you search this page for “keybind” you’ll find how to configure keyboard shortcuts:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://labwc.github.io/labwc-config.5.html">
+  <header class="source">
+      <img src="https://labwc.github.io/img/labwc.png" class="site-icon" alt="" width="200" height="200">
+
+      <a href="https://labwc.github.io/labwc-config.5.html" target="_blank" rel="noopener">labwc.github.io</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="aspect-image" style="--aspect-ratio:199/61;"><img src="https://labwc.github.io/img/labwc3-with-text.png" class="thumbnail" alt="" width="199" height="61"></div>
+
+<h3><a href="https://labwc.github.io/labwc-config.5.html" target="_blank" rel="noopener">labwc</a></h3>
+
+  <p>An Openbox inspired wlroots-based stacking Wayland compositor.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>(Unfortunately there isn’t any GUI editor for these settings in Kicksecure or even in Debian, so the hard way of editing files by hand is the only known way to do this. You’ll want to create a directory at <code>~/.config/labwc</code>, then call the config file <code>rc.xml</code>. You can place just the settings you need in that file, the defaults in Kicksecure will be inherited automatically.)</p>
+<p>You’ll most likely want to bind shortcuts to commands like <code>pactl set-sink-volume @DEFAULT_SINK@ +5%</code> and <code>pactl set-sink-volume @DEFAULT_SINK@ -5%</code>.</p>
+<aside class="quote no-group" data-username="osgood477308" data-post="1" data-topic="1899">
+<div class="title">
+<div class="quote-controls"></div>
+<img alt="" width="24" height="24" src="https://forums.kicksecure.com/user_avatar/forums.kicksecure.com/osgood477308/48/257_2.png" class="avatar"> osgood477308:</div>
+<blockquote>
+<p>Finally… I use a specific keyboard layout, French (Canada), which does not appear to be in the list by default?</p>
+</blockquote>
+</aside>
+<p>From some Googling, it looks like Linux considers this keyboard layout to be a distinct keyboard layout from French (no idea why). If you’re on the Calamares installer screen, look for a “Canada” keyboard layout in the left-hand side of keyboard layout options when on the “Keyboard” page of the installer. If you’ve already installed, <code>set-labwc-keymap --no-persist ca</code> might do what you want. If that works, you can make the layout apply system-wide and persist through reboots by running <code>sudo set-system-keymap ca</code> in sysmaint mode.</p>
+          <p><a href="https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899/2">Read full topic</a></p>
+        ]]></description>
+        <link>https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899/2</link>
+        <pubDate>Fri, 18 Dec 2026 06:34:52 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-1899-2</guid>
+        <source url="https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899.rss">Quality of life improvements re: audio, physical keys, keyboard layout</source>
+      </item>
+      <item>
+        <title>Quality of life improvements re: audio, physical keys, keyboard layout</title>
+        <dc:creator><![CDATA[osgood477308]]></dc:creator>
+        <description><![CDATA[
+            <p>Hi, migrating from Linux Mint.</p>
+<p>The keyboard I use has three physical buttons that controlled audio on Mint, without any need for config. I suppose this could be a BIOS issue, but I suspect not? I haven’t been able to get any indication, however, that Kicksecure is reading the input when I use the xev tool in the terminal.</p>
+<p>I could live with this if there’s any other kind of way to configure some kind of mute shortcut on the keyboard, but I got a bit over my head looking at the documentation.</p>
+<p>Finally… I use a specific keyboard layout, French (Canada), which does not appear to be in the list by default? Is that going to be a feature request, or is there some kind of (hopefully not too insane) way to get it set up?</p>
+<p>Thanks for any help.</p>
+          <p><a href="https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899/1">Read full topic</a></p>
+        ]]></description>
+        <link>https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899/1</link>
+        <pubDate>Fri, 18 Dec 2026 05:26:13 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-1899-1</guid>
+        <source url="https://forums.kicksecure.com/t/quality-of-life-improvements-re-audio-physical-keys-keyboard-layout/1899.rss">Quality of life improvements re: audio, physical keys, keyboard layout</source>
+      </item>
+  </channel>
+</rss>

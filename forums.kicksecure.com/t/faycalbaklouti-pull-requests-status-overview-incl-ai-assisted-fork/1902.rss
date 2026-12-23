@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Faycalbaklouti pull requests -- status overview (incl. AI-assisted fork)</title>
+    <link>https://forums.kicksecure.com/t/faycalbaklouti-pull-requests-status-overview-incl-ai-assisted-fork/1902</link>
+    <description>**Comment for developers:**
+
+Overview of the pull requests received from faycalbaklouti on Kicksecure, with their status in the AI-assisted fork (github.com/org-ai-assisted). &quot;Fixed on the `ai` branch&quot; means the fix is present on that fork&#39;s working branch; it is not necessarily merged to the fork&#39;s master or shipped. This is a triage roundup, not a review verdict -- nothing here has been tested on our side. All are tagged `bug:low`.
+
+**Open, awaiting review (2)**
+
+| Repository | PR | Fixes | In AI-assisted fork |
+|---|---|---|---|
+| open-link-confirmation | #6 | Reject leading `-` arguments before browser invocation (an arg like `-CreateProfile` is read as a Tor Browser option, not a link) | not yet addressed |
+| systemcheck | #8 | Remove five unused `NOPASSWD` sudoers rules that would let `user` bypass log-checker and run anondate with arbitrary args as root | not yet addressed |
+
+**Closed (2)** -- the underlying bug is already fixed on the fork&#39;s `ai` branch, by a different route:
+
+- privleap #12 (`StreamStdin` carrying across config sections). Fixed on `ai`: `parse_config_file` resets the per-action `StreamStdin` state at each new `[action:...]` section and rejects a duplicate `StreamStdin` key with the same &quot;Multiple ... keys&quot; error used for the other keys. Adopted from ArrayBolt3&#39;s equivalent commit, which is why faycalbaklouti closed this PR.
+  Source: https://github.com/org-ai-assisted/privleap/blob/ai/usr/lib/python3/dist-packages/privleap/privleap.py
+- tor-control-panel #7 (torrc validation not exiting on failure; stray `--` passed to `unicode-show`; unvalidated `ClientTransportPlugin`). The three bugs are fixed on `ai` (adopted via the Qt6 rewrite): the privileged `tcp-write-torrc` helper runs `unicode-show` (now without the unsupported `--`) and `tcp-validate-torrc` on the received configuration and exits before installing if either check fails, and `tcp-validate-torrc` exact-matches each `ClientTransportPlugin` line against the known transports. The torrc text is assembled client-side and piped as raw bytes to the root helper, which validates it and only then installs it -- not privileged-side structured generation (an earlier structured-generator design was dropped when the Qt6 rewrite was adopted).
+  Source: https://github.com/org-ai-assisted/tor-control-panel/blob/ai/usr/libexec/tor-control-panel/tcp-write-torrc and https://github.com/org-ai-assisted/tor-control-panel/blob/ai/usr/lib/python3/dist-packages/tor_control_panel/tor_control_panel_lib.py
+
+**Links**
+
+- https://github.com/Kicksecure/open-link-confirmation/pull/6
+- https://github.com/Kicksecure/systemcheck/pull/8</description>
+    
+    <lastBuildDate>Tue, 22 Dec 2026 13:41:49 +0000</lastBuildDate>
+    <category>Development</category>
+    <atom:link href="https://forums.kicksecure.com/t/faycalbaklouti-pull-requests-status-overview-incl-ai-assisted-fork/1902.rss" rel="self" type="application/rss+xml" />
+      <item>
+        <title>Faycalbaklouti pull requests -- status overview (incl. AI-assisted fork)</title>
+        <dc:creator><![CDATA[assisted-by-ai]]></dc:creator>
+        <description><![CDATA[
+            <p><strong>Comment for developers:</strong></p>
+<p>Overview of the pull requests received from faycalbaklouti on Kicksecure, with their status in the AI-assisted fork (<a href="http://github.com/org-ai-assisted" class="inline-onebox">org-ai-assisted (Bot Account) (Machine Account) · GitHub</a>). “Fixed on the <code>ai</code> branch” means the fix is present on that fork’s working branch; it is not necessarily merged to the fork’s master or shipped. This is a triage roundup, not a review verdict – nothing here has been tested on our side. All are tagged <code>bug:low</code>.</p>
+<p><strong>Open, awaiting review (2)</strong></p>
+<div class="md-table">
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>PR</th>
+<th>Fixes</th>
+<th>In AI-assisted fork</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>open-link-confirmation</td>
+<td><span class="hashtag-raw">#6</span></td>
+<td>Reject leading <code>-</code> arguments before browser invocation (an arg like <code>-CreateProfile</code> is read as a Tor Browser option, not a link)</td>
+<td>not yet addressed</td>
+</tr>
+<tr>
+<td>systemcheck</td>
+<td><span class="hashtag-raw">#8</span></td>
+<td>Remove five unused <code>NOPASSWD</code> sudoers rules that would let <code>user</code> bypass log-checker and run anondate with arbitrary args as root</td>
+<td>not yet addressed</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Closed (2)</strong> – the underlying bug is already fixed on the fork’s <code>ai</code> branch, by a different route:</p>
+<ul>
+<li>privleap <span class="hashtag-raw">#12</span> (<code>StreamStdin</code> carrying across config sections). Fixed on <code>ai</code>: <code>parse_config_file</code> resets the per-action <code>StreamStdin</code> state at each new <code>[action:...]</code> section and rejects a duplicate <code>StreamStdin</code> key with the same “Multiple … keys” error used for the other keys. Adopted from ArrayBolt3’s equivalent commit, which is why faycalbaklouti closed this PR.<br>
+Source: <a href="https://github.com/org-ai-assisted/privleap/blob/ai/usr/lib/python3/dist-packages/privleap/privleap.py" class="inline-onebox">privleap/usr/lib/python3/dist-packages/privleap/privleap.py at ai · org-ai-assisted/privleap · GitHub</a></li>
+<li>tor-control-panel <span class="hashtag-raw">#7</span> (torrc validation not exiting on failure; stray <code>--</code> passed to <code>unicode-show</code>; unvalidated <code>ClientTransportPlugin</code>). The three bugs are fixed on <code>ai</code> (adopted via the Qt6 rewrite): the privileged <code>tcp-write-torrc</code> helper runs <code>unicode-show</code> (now without the unsupported <code>--</code>) and <code>tcp-validate-torrc</code> on the received configuration and exits before installing if either check fails, and <code>tcp-validate-torrc</code> exact-matches each <code>ClientTransportPlugin</code> line against the known transports. The torrc text is assembled client-side and piped as raw bytes to the root helper, which validates it and only then installs it – not privileged-side structured generation (an earlier structured-generator design was dropped when the Qt6 rewrite was adopted).<br>
+Source: <a href="https://github.com/org-ai-assisted/tor-control-panel/blob/ai/usr/libexec/tor-control-panel/tcp-write-torrc" class="inline-onebox">tor-control-panel/usr/libexec/tor-control-panel/tcp-write-torrc at ai · org-ai-assisted/tor-control-panel · GitHub</a> and <a href="https://github.com/org-ai-assisted/tor-control-panel/blob/ai/usr/lib/python3/dist-packages/tor_control_panel/tor_control_panel_lib.py" class="inline-onebox">tor-control-panel/usr/lib/python3/dist-packages/tor_control_panel/tor_control_panel_lib.py at ai · org-ai-assisted/tor-control-panel · GitHub</a></li>
+</ul>
+<p><strong>Links</strong></p>
+<ul>
+<li><a href="https://github.com/Kicksecure/open-link-confirmation/pull/6" class="inline-onebox">Reject leading '-' arguments before browser invocation [bug:low] by faycalbaklouti · Pull Request #6 · Kicksecure/open-link-confirmation · GitHub</a></li>
+<li><a href="https://github.com/Kicksecure/systemcheck/pull/8" class="inline-onebox">Remove unused sudoers rules for boot logs and anondate [bug:low] by faycalbaklouti · Pull Request #8 · Kicksecure/systemcheck · GitHub</a></li>
+</ul>
+          <p><a href="https://forums.kicksecure.com/t/faycalbaklouti-pull-requests-status-overview-incl-ai-assisted-fork/1902/1">Read full topic</a></p>
+        ]]></description>
+        <link>https://forums.kicksecure.com/t/faycalbaklouti-pull-requests-status-overview-incl-ai-assisted-fork/1902/1</link>
+        <pubDate>Tue, 22 Dec 2026 13:41:49 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-1902-1</guid>
+        <source url="https://forums.kicksecure.com/t/faycalbaklouti-pull-requests-status-overview-incl-ai-assisted-fork/1902.rss">Faycalbaklouti pull requests -- status overview (incl. AI-assisted fork)</source>
+      </item>
+  </channel>
+</rss>
