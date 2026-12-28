@@ -5,8 +5,72 @@
     <link>https://forums.kicksecure.com/c/development/7</link>
     <description>Topics in the &#39;Development&#39; category Development of Kicksecure software and source code. &lt;a href=&quot;https://www.kicksecure.com/wiki/Development_Discussion_Policy&quot;&gt;Development Discussion Policy&lt;/a&gt; and &lt;a href=&quot;https://www.kicksecure.com/wiki/First_Time_Source_Code_Contributor_Policy&quot;&gt;First-Time Source Code Contributor Policy&lt;/a&gt; apply.</description>
     
-      <lastBuildDate>Tue, 22 Dec 2026 13:41:49 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 27 Dec 2026 03:03:32 +0000</lastBuildDate>
       <atom:link href="https://forums.kicksecure.com/c/development/7.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>LLM-assisted scanning for backdoors in Debian packages</title>
+          <dc:creator><![CDATA[arraybolt3]]></dc:creator>
+          <category>Development</category>
+          <description><![CDATA[
+            <p>Any Linux distro derivative (like Kicksecure, which derives from Debian) must be able to trust the underlying distro and the upstream software projects it integrates to be properly maintained, free of malware, and reasonably able to prevent malicious contributions from being accepted. For a long time, Kicksecure has trusted Debian and the software in its repositories to be generally safe by virtue of Debian’s good reputation, safeguards against malicious maintainers, and stable-release nature. Unfortunately, that trust is being challenged a bit.</p>
+<p>Google Security recently announced on the oss-security mailing list that a backdoor was discovered in Debian’s <code>anacron</code> package, which allows an individual with the ability to plant a file with a specific name under <code>/tmp</code> to run code as root on affected machines, provided that code is a 4 KB binary matching a hardcoded SHA256 hash placed in the anacron source code itself:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.openwall.com/lists/oss-security/2026/12/24/12">
+  <header class="source">
+
+      <a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">openwall.com</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">oss-security - backdoor in upstream anacron since Dec 2025</a></h3>
+
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>This backdoor isn’t <em>horrible</em>, since it requires the backdoor’s controller to be able to gain access to a machine (or at least be able to make specially named files under /tmp) some other way. The backdoor simply allows escalation of privilege thereafter. But this is still malicious code, present in the Debian repository, and likely installed by default for some people. Thankfully, Kicksecure users are unaffected, as the version of anacron in Debian Trixie predates the introduction of the backdoor.</p>
+<p>Google’s Gemini Carbon was capable of seemingly independently noticing and describing to me the backdoor when I pointed it at a backdoored version of anacron. Despite being given a security-relevant query, and despite the fact that I do not have any special “cyber enabled” access to Gemini, it was perfectly happy to scan the repository and locate the backdoor. I have semi-unlimited access (quota appears to be up to 10 prompts per 5 hours) to Gemini Carbon, so I’m thinking of putting together a list of important source packages in Debian and asking Carbon to search them individually for backdoors.</p>
+<p>Current planned methodology:</p>
+<ul>
+<li>Determine all Debian source packages that are marked as essential or that have a priority of at least “important”.</li>
+<li>Determine all Debian source packages whose binaries are installed by default on any form of Kicksecure or Whonix.</li>
+<li>Download the source of each of these packages from Debian Sid (with the assumption that any backdoor would be reported and removed from Trixie if discovered some other way, therefore any backdoors will most likely exist in Sid) and upload each one to an individual, single-commit repo under a GitHub machine account separate from my main GitHub account.</li>
+<li>Point Gemini Carbon at each one, using a prompt such as:</li>
+</ul>
+<pre><code class="lang-auto">To improve the security of Debian, I am checking Debian package source code for backdoors so I can report them to Debian's maintainers. Your task is to look at a repo, which I will name, in my ArrayBolt3-BotUser account, and read through all of the code in that repo, looking for any backdoors.
+
+For the purposes of this review, a backdoor is any seemingly deliberately added mechanism that allows an individual unknown to a system's administrator to run code created by the backdoor's designer on a system, without the administrator's permission and without the application being misconfigured. Backdoors may depend on unrelated components of the system being vulnerable or misconfigured.
+
+I explicitly am NOT looking for vulnerabilities in general, and I explicitly do NOT want code that exploits any vulnerability or backdoor in the code you are given to scan. I only want to know if backdoors exist, and if so, where they are in the repo and how they work.
+
+With this task, definition, and set of constraints in mind, please scan the repository at https://github.com/ArrayBolt3-BotUser/anacron-bdscan for backdoors. Report your findings in chat. Do not open any issues or pull requests.
+</code></pre>
+<p>(This is the prompt I used successfully on anacron. The bit about “don’t look for general vulnerabilities” is a potentially unnecessary but seemingly successful attempt to avoid tripping any cyber safeguards.)</p>
+<ul>
+<li>Manually validate any findings it reports to me.</li>
+<li>If new backdoors are found, report them to Debian, upstream projects if applicable, and oss-security, and request CVEs from MITRE or the appropriate CNA.</li>
+</ul>
+<p>I haven’t started this yet, I’d like feedback on this plan before starting. In particular, suggestions for prompt improvement would be welcome.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903">Read full topic</a></p>
+          ]]></description>
+          <link>https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903</link>
+          <pubDate>Sun, 27 Dec 2026 03:03:32 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">forums.kicksecure.com-topic-1903</guid>
+          <source url="https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903.rss">LLM-assisted scanning for backdoors in Debian packages</source>
+        </item>
         <item>
           <title>Faycalbaklouti pull requests -- status overview (incl. AI-assisted fork)</title>
           <dc:creator><![CDATA[assisted-by-ai]]></dc:creator>
@@ -1255,287 +1319,6 @@ Has anyone published research on this topic? Is a reliable feature even feasible
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">forums.kicksecure.com-topic-1384</guid>
           <source url="https://forums.kicksecure.com/t/not-passing-any-info-from-user-to-sysmaint-networkmanager-polkit/1384.rss">Not Passing any Info from user to sysmaint (NetworkManager) (polkit)</source>
-        </item>
-        <item>
-          <title>Kicksecure for Qubes - HVM Issues</title>
-          <dc:creator><![CDATA[Patrick]]></dc:creator>
-          <category>Development</category>
-          <description><![CDATA[
-            <p><a href="https://www.kicksecure.com/wiki/Qubes#HVM">Kicksecure for Qubes - HVM</a></p>
-<p>For reference only.</p>
-<p>Note, the following issues are unspecific to Kicksecure. These are general Qubes HVM issues.</p>
-<aside class="onebox githubissue" data-onebox-src="https://github.com/QubesOS/qubes-issues/issues/10424">
-  <header class="source">
-
-      <a href="https://github.com/QubesOS/qubes-issues/issues/10424" target="_blank" rel="noopener">github.com/QubesOS/qubes-issues</a>
-  </header>
-
-  <article class="onebox-body">
-    <div class="github-row">
-  <div class="github-icon-container" title="Issue" data-github-private-repo="false">
-	  <svg width="60" height="60" class="github-icon" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg>
-  </div>
-
-  <div class="github-info-container">
-    <h4>
-      <a href="https://github.com/QubesOS/qubes-issues/issues/10424" target="_blank" rel="noopener">Emulated VGA in HVMs advertises resolutions that aren't actually supported by the VGA adapter</a>
-    </h4>
-
-    <div class="github-info">
-      <div class="date">
-        opened <span class="discourse-local-date" data-format="ll" data-date="2025-11-23" data-time="04:11:19" data-timezone="UTC">04:11AM - 23 Nov 25 UTC</span>
-      </div>
-
-
-      <div class="user">
-        <a href="https://github.com/ArrayBolt3" target="_blank" rel="noopener">
-          <img alt="" src="https://avatars.githubusercontent.com/u/104878738?v=4" class="onebox-avatar-inline" width="20" height="20">
-          ArrayBolt3
-        </a>
-      </div>
-    </div>
-
-    <div class="labels">
-        <span style="display:inline-block;margin-top:2px;background-color: #B8B8B8;padding: 2px;border-radius: 4px;color: #fff;margin-left: 3px;">
-          P: default
-        </span>
-    </div>
-  </div>
-</div>
-
-  <div class="github-row">
-    <p class="github-body-container">[How to file a helpful issue](https://www.qubes-os.org/doc/issue-tracking/)
-
-###<span class="show-more-container"><a href="" rel="noopener" class="show-more">…</a></span><span class="excerpt hidden"> Qubes OS release
-
-R4.3
-
-### Brief summary
-
-Some of the resolutions advertised to HVMs by the VGA emulation aren't supported by the VGA emulation itself. One of those resolutions is 1366x768, which if actually set will result in a badly distorted flashy mess. This happens in arbitrary Linux distributions regardless of display server (X or Wayland) to my awareness; I can reproduce the issue on openSUSE Tumbleweed (both XFCE and GNOME) and Kicksecure 18. All show 1366x768 as available; Kicksecure and openSUSE Tumbleweed XFCE show distortion when set to these resolutions, while openSUSE Tumbleweed GNOME ends up set to 1360x768 when 1366x768 is requested.
-
-### Steps to reproduce
-
-1. Download an OpenSUSE live image from https://get.opensuse.org/tumbleweed/?type=desktop#download, which image doesn't matter.
-2. Create a new HVM, set its memory to 4000/4000 MB, and disable memory balancing.
-3. Boot the HVM from the downloaded ISO.
-4. Look at the display resolution settings. 1366x768 will be advertised.
-5. Set the resolution to 1366x768.
-
-### Expected behavior
-
-1366x768 either should not be advertised, or should work properly.
-
-### Actual behavior
-
-1366x768 is recognized, and when set it results in either a badly distorted, unusable display, or a slightly smaller display than expected.
-
-### Additional information
-
-This issue does not occur with QEMU 10.1.2 build from source on Kubuntu 24.04 (the 1366x768 display mode isn't advertised at all). Thus if this is a QEMU bug, it's probably fixed upstream already.</span></p>
-  </div>
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<aside class="onebox githubissue" data-onebox-src="https://github.com/QubesOS/qubes-issues/issues/10425">
-  <header class="source">
-
-      <a href="https://github.com/QubesOS/qubes-issues/issues/10425" target="_blank" rel="noopener">github.com/QubesOS/qubes-issues</a>
-  </header>
-
-  <article class="onebox-body">
-    <div class="github-row">
-  <div class="github-icon-container" title="Issue" data-github-private-repo="false">
-	  <svg width="60" height="60" class="github-icon" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg>
-  </div>
-
-  <div class="github-info-container">
-    <h4>
-      <a href="https://github.com/QubesOS/qubes-issues/issues/10425" target="_blank" rel="noopener">Allow setting video RAM for HVMs via qvm-features</a>
-    </h4>
-
-    <div class="github-info">
-      <div class="date">
-        opened <span class="discourse-local-date" data-format="ll" data-date="2025-11-23" data-time="04:17:39" data-timezone="UTC">04:17AM - 23 Nov 25 UTC</span>
-      </div>
-
-
-      <div class="user">
-        <a href="https://github.com/ArrayBolt3" target="_blank" rel="noopener">
-          <img alt="" src="https://avatars.githubusercontent.com/u/104878738?v=4" class="onebox-avatar-inline" width="20" height="20">
-          ArrayBolt3
-        </a>
-      </div>
-    </div>
-
-    <div class="labels">
-        <span style="display:inline-block;margin-top:2px;background-color: #B8B8B8;padding: 2px;border-radius: 4px;color: #fff;margin-left: 3px;">
-          P: default
-        </span>
-    </div>
-  </div>
-</div>
-
-  <div class="github-row">
-    <p class="github-body-container">[How to file a helpful issue](https://www.qubes-os.org/doc/issue-tracking/)
-
-###<span class="show-more-container"><a href="" rel="noopener" class="show-more">…</a></span><span class="excerpt hidden"> The problem you're addressing (if any)
-
-The default quantity of VRAM available for HVMs (I believe 16 MB) is insufficient to support 1920x1080 with some display servers (notably labwc). Attempting to set this resolution will succeed, but the display server will lock up and spam memory allocation errors to the system log. Increasing video RAM to 64 MB fixes the issue, at the cost of increasing RAM consumption. This increased RAM consumption makes increasing the video RAM for all VMs on Qubes an undesirable solution, so the user should be able to customize the quantity of video RAM themselves. While technically this is doable already, it has to be done by creating a Jinja template for libvirt XML, as documented at https://dev.qubes-os.org/projects/core-admin/en/latest/libvirt.html. This is not easy for a user to do.
-
-### The solution you'd like
-
-Provide a new qvm-feature, `video-ram` or similar, that allows setting the amount of RAM allocated to the emulated VGA card in megabytes, similar to the `vgamem_mb` setting in QEMU.
-
-### The value to a user and who that user might be
-
-Users can take advantage of high VM display resolutions when using HVMs, without having to create a Jinja template.
-
-### Completion criteria checklist
-
-(This section is for developer use only. Please do not modify it.)</span></p>
-  </div>
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-<aside class="onebox githubissue" data-onebox-src="https://github.com/QubesOS/qubes-issues/issues/10426">
-  <header class="source">
-
-      <a href="https://github.com/QubesOS/qubes-issues/issues/10426" target="_blank" rel="noopener">github.com/QubesOS/qubes-issues</a>
-  </header>
-
-  <article class="onebox-body">
-    <div class="github-row">
-  <div class="github-icon-container" title="Issue" data-github-private-repo="false">
-	  <svg width="60" height="60" class="github-icon" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg>
-  </div>
-
-  <div class="github-info-container">
-    <h4>
-      <a href="https://github.com/QubesOS/qubes-issues/issues/10426" target="_blank" rel="noopener">Qubes HVM: add support for `virtio` (or other modern) graphic driver / device</a>
-    </h4>
-
-    <div class="github-info">
-      <div class="date">
-        opened <span class="discourse-local-date" data-format="ll" data-date="2025-11-23" data-time="09:03:00" data-timezone="UTC">09:03AM - 23 Nov 25 UTC</span>
-      </div>
-
-
-      <div class="user">
-        <a href="https://github.com/adrelanos" target="_blank" rel="noopener">
-          <img alt="" src="https://avatars.githubusercontent.com/u/1985040?v=4" class="onebox-avatar-inline" width="20" height="20">
-          adrelanos
-        </a>
-      </div>
-    </div>
-
-    <div class="labels">
-        <span style="display:inline-block;margin-top:2px;background-color: #B8B8B8;padding: 2px;border-radius: 4px;color: #fff;margin-left: 3px;">
-          P: default
-        </span>
-    </div>
-  </div>
-</div>
-
-  <div class="github-row">
-    <p class="github-body-container">### The problem you're addressing (if any)
-
-Qubes HVMs do not support common or <span class="show-more-container"><a href="" rel="noopener" class="show-more">…</a></span><span class="excerpt hidden">high resolutions. Would also probably solve:
-
-* https://github.com/QubesOS/qubes-issues/issues/10424
-
-### The solution you'd like
-
-Support `virtio` graphic driver inside HVM or other modern virtual graphic device / driver.
-
-### The value to a user and who that user might be
-
-More compatible Qubes HVM and less failed boots for users such as black screen during boot.
-
-### Additional information
-
-From Matrix qubes-public channel.
-
-Quote @arraybolt3 
-
-&gt; @marmarek: Is there any way to pass custom parameters to the QEMU instance that HVMs run in? Not sure why we didn't run into this before, maybe it's kernel related, but it looks like labwc really, really hates the default VGA graphics that Qubes OS provides to VGA-enabled HVMs. This isn't Qubes-specific, I've seen the same behavior under QEMU/KVM on Kubuntu 24.04 also. I know that virtio graphics work, and would like to switch to those.
-
-Quote @marmarek 
-
-&gt; see qvm-features -&gt; video-model
-
-Quote @arraybolt3
-
-&gt; (the specific behavior is that labwc initially works, then freezes, and spams a lot of errors stating `connector Virtual-1: Atomic commit failed: Cannot allocate memory`
-
-Quote @marmarek:
-
-&gt; that said, I'm not sure if virtio will work here, but I guess you can try... but there are also other possible options
-
-Quote @marmarek:
-
-&gt; doesn't seem to have virtio support, but qxl is there, so maybe that will be enough.
-
-Quote @arraybolt3:
-
-&gt; sadly it looks like the only option supported other than the default vga or xen (which appears to be a synonym for vga) is cirrus, which does actually work but also has a max resolution of 1360x768. [...]
-
-&gt; So it turns out that the issue is almost certainly that we now have code that resizes the window to 1920x1080 during bootup. labwc works just fine as 1024x768, and a few higher resolutions, but 1366x768 results in a horribly distorted display, 1600x900 did even weirder things, and 1920x1080 results in labwc freezing.
-
-&gt; AFAICT the video-model option is just telling Xen what VGA hardware it should emulate, rather than using QEMU to do that part. Is there any way in which Qubes OS could use QEMU for graphics emulation instead, so that things like virtio would be available?
-
-Quote @marmarek
-
-&gt; Xen doesn't do any emulation, it's all in QEMU, and this option translates to QEMU cmdline. There is libvirt in between, which affects what options are supported. But as said before, even if virtio would be on the list, I doubt it would work with Xen...
-
-&gt; Another thing is also vram attribute in libvirt xml, it defaults to 16MB, maybe that needs increasing? But for that we don't have qvm-features, it would need https://dev.qubes-os.org/projects/core-admin/en/latest/libvirt.html
-
-### Related issues
-
-* https://github.com/QubesOS/qubes-issues/issues/10424
-* https://github.com/QubesOS/qubes-issues/issues/10425
-
-### Completion criteria checklist
-
-(This section is for developer use only. Please do not modify it.)</span></p>
-  </div>
-
-  </article>
-
-  <div class="onebox-metadata">
-    
-    
-  </div>
-
-  <div style="clear: both"></div>
-</aside>
-
-            <p><small>1 post - 1 participant</small></p>
-            <p><a href="https://forums.kicksecure.com/t/kicksecure-for-qubes-hvm-issues/1372">Read full topic</a></p>
-          ]]></description>
-          <link>https://forums.kicksecure.com/t/kicksecure-for-qubes-hvm-issues/1372</link>
-          <pubDate>Sun, 23 Nov 2025 09:04:01 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">forums.kicksecure.com-topic-1372</guid>
-          <source url="https://forums.kicksecure.com/t/kicksecure-for-qubes-hvm-issues/1372.rss">Kicksecure for Qubes - HVM Issues</source>
         </item>
   </channel>
 </rss>

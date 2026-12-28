@@ -5,8 +5,90 @@
     <link>https://forums.kicksecure.com/latest</link>
     <description>Latest topics</description>
     
-      <lastBuildDate>Tue, 22 Dec 2026 13:41:49 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 27 Dec 2026 19:57:38 +0000</lastBuildDate>
       <atom:link href="https://forums.kicksecure.com/latest.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Would like to close account</title>
+          <dc:creator><![CDATA[anon7597539]]></dc:creator>
+          <category>Support</category>
+          <description><![CDATA[
+            <p>Requesting account closure or deletion here on foerum.</p>
+<p>thx you aloit</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://forums.kicksecure.com/t/would-like-to-close-account/1904">Read full topic</a></p>
+          ]]></description>
+          <link>https://forums.kicksecure.com/t/would-like-to-close-account/1904</link>
+          <pubDate>Sun, 27 Dec 2026 19:57:38 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">forums.kicksecure.com-topic-1904</guid>
+          <source url="https://forums.kicksecure.com/t/would-like-to-close-account/1904.rss">Would like to close account</source>
+        </item>
+        <item>
+          <title>LLM-assisted scanning for backdoors in Debian packages</title>
+          <dc:creator><![CDATA[arraybolt3]]></dc:creator>
+          <category>Development</category>
+          <description><![CDATA[
+            <p>Any Linux distro derivative (like Kicksecure, which derives from Debian) must be able to trust the underlying distro and the upstream software projects it integrates to be properly maintained, free of malware, and reasonably able to prevent malicious contributions from being accepted. For a long time, Kicksecure has trusted Debian and the software in its repositories to be generally safe by virtue of Debian’s good reputation, safeguards against malicious maintainers, and stable-release nature. Unfortunately, that trust is being challenged a bit.</p>
+<p>Google Security recently announced on the oss-security mailing list that a backdoor was discovered in Debian’s <code>anacron</code> package, which allows an individual with the ability to plant a file with a specific name under <code>/tmp</code> to run code as root on affected machines, provided that code is a 4 KB binary matching a hardcoded SHA256 hash placed in the anacron source code itself:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.openwall.com/lists/oss-security/2026/12/24/12">
+  <header class="source">
+
+      <a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">openwall.com</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">oss-security - backdoor in upstream anacron since Dec 2025</a></h3>
+
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>This backdoor isn’t <em>horrible</em>, since it requires the backdoor’s controller to be able to gain access to a machine (or at least be able to make specially named files under /tmp) some other way. The backdoor simply allows escalation of privilege thereafter. But this is still malicious code, present in the Debian repository, and likely installed by default for some people. Thankfully, Kicksecure users are unaffected, as the version of anacron in Debian Trixie predates the introduction of the backdoor.</p>
+<p>Google’s Gemini Carbon was capable of seemingly independently noticing and describing to me the backdoor when I pointed it at a backdoored version of anacron. Despite being given a security-relevant query, and despite the fact that I do not have any special “cyber enabled” access to Gemini, it was perfectly happy to scan the repository and locate the backdoor. I have semi-unlimited access (quota appears to be up to 10 prompts per 5 hours) to Gemini Carbon, so I’m thinking of putting together a list of important source packages in Debian and asking Carbon to search them individually for backdoors.</p>
+<p>Current planned methodology:</p>
+<ul>
+<li>Determine all Debian source packages that are marked as essential or that have a priority of at least “important”.</li>
+<li>Determine all Debian source packages whose binaries are installed by default on any form of Kicksecure or Whonix.</li>
+<li>Download the source of each of these packages from Debian Sid (with the assumption that any backdoor would be reported and removed from Trixie if discovered some other way, therefore any backdoors will most likely exist in Sid) and upload each one to an individual, single-commit repo under a GitHub machine account separate from my main GitHub account.</li>
+<li>Point Gemini Carbon at each one, using a prompt such as:</li>
+</ul>
+<pre><code class="lang-auto">To improve the security of Debian, I am checking Debian package source code for backdoors so I can report them to Debian's maintainers. Your task is to look at a repo, which I will name, in my ArrayBolt3-BotUser account, and read through all of the code in that repo, looking for any backdoors.
+
+For the purposes of this review, a backdoor is any seemingly deliberately added mechanism that allows an individual unknown to a system's administrator to run code created by the backdoor's designer on a system, without the administrator's permission and without the application being misconfigured. Backdoors may depend on unrelated components of the system being vulnerable or misconfigured.
+
+I explicitly am NOT looking for vulnerabilities in general, and I explicitly do NOT want code that exploits any vulnerability or backdoor in the code you are given to scan. I only want to know if backdoors exist, and if so, where they are in the repo and how they work.
+
+With this task, definition, and set of constraints in mind, please scan the repository at https://github.com/ArrayBolt3-BotUser/anacron-bdscan for backdoors. Report your findings in chat. Do not open any issues or pull requests.
+</code></pre>
+<p>(This is the prompt I used successfully on anacron. The bit about “don’t look for general vulnerabilities” is a potentially unnecessary but seemingly successful attempt to avoid tripping any cyber safeguards.)</p>
+<ul>
+<li>Manually validate any findings it reports to me.</li>
+<li>If new backdoors are found, report them to Debian, upstream projects if applicable, and oss-security, and request CVEs from MITRE or the appropriate CNA.</li>
+</ul>
+<p>I haven’t started this yet, I’d like feedback on this plan before starting. In particular, suggestions for prompt improvement would be welcome.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903">Read full topic</a></p>
+          ]]></description>
+          <link>https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903</link>
+          <pubDate>Sun, 27 Dec 2026 03:03:32 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">forums.kicksecure.com-topic-1903</guid>
+          <source url="https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903.rss">LLM-assisted scanning for backdoors in Debian packages</source>
+        </item>
         <item>
           <title>Faycalbaklouti pull requests -- status overview (incl. AI-assisted fork)</title>
           <dc:creator><![CDATA[assisted-by-ai]]></dc:creator>
@@ -1298,61 +1380,6 @@ Looking at them, I would guess that they are redundant after doing the steps in 
           <discourse:topicArchived>No</discourse:topicArchived>
           <guid isPermaLink="false">forums.kicksecure.com-topic-1851</guid>
           <source url="https://forums.kicksecure.com/t/installing-new-kernel/1851.rss">Installing new kernel</source>
-        </item>
-        <item>
-          <title>New to this, trying to install Tor and VPN</title>
-          <dc:creator><![CDATA[Sonic]]></dc:creator>
-          <category>Support</category>
-          <description><![CDATA[
-            <p>Hi, I am new to Kicksecure. I was looking for a Tails alternative, to use with the same “amnesic” concept, in Live mode. From what I’ve read, Kicksecure also wipes ram at the end.</p>
-<p>The thing is, I don’t really need Tor for everything, and it appears it’s annoying trying to install a VPN with Tails.</p>
-<p>What I want to do is this:</p>
-<ol>
-<li>
-<p>Download Tor Browser</p>
-</li>
-<li>
-<p>Using Tor Browser, download Mullvad VPN software</p>
-</li>
-<li>
-<p>Install Veracrypt</p>
-</li>
-</ol>
-<p>Could someone explain the workflow for this? Is it the same as regular Debian? I was able to install Tor Browser in Debian, but I never installed Mullvad VPN. I did also install Veracrypt successfully. Ideally, Kicksecure should come with Veracrypt preinstalled, so I don’t need to install it everytime I boot Live to use it.</p>
-<p>Let me know any tips and things to do when you boot if there’s anything worth changing that comes by default set in a certain way. Thanks.</p>
-            <p><small>15 posts - 4 participants</small></p>
-            <p><a href="https://forums.kicksecure.com/t/new-to-this-trying-to-install-tor-and-vpn/1849">Read full topic</a></p>
-          ]]></description>
-          <link>https://forums.kicksecure.com/t/new-to-this-trying-to-install-tor-and-vpn/1849</link>
-          <pubDate>Tue, 22 Sep 2026 19:54:31 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">forums.kicksecure.com-topic-1849</guid>
-          <source url="https://forums.kicksecure.com/t/new-to-this-trying-to-install-tor-and-vpn/1849.rss">New to this, trying to install Tor and VPN</source>
-        </item>
-        <item>
-          <title>Sandboxing - what are the best options?</title>
-          <dc:creator><![CDATA[ks44]]></dc:creator>
-          <category>Support</category>
-          <description><![CDATA[
-            <p>Hi!</p>
-<p>Having used other Debian based distros for many years, I am finally moving to Kicksecure (running in Qubes OS VM’s).</p>
-<p>However, one thing that confuse me is sandboxing. I have been using Firejail up until now, but now considering to use something else due to the SUID issue.</p>
-<p>For Firefox, Flatpak sandboxing break Firefox’s internal sandbox. Is there really no decent way of sandboxing browsers in Linux? The only thing that seems to increase security (without SUID issues or breaking Firefox internal sandboxing) seems to be writing an Apparmor profile, does that make sense?</p>
-<p>For Evince and Libreoffice the choice seems to be between Flatpak sandboxing or MAC with Apparmor (AFAIK doing both is not an option). What would be the most secure option?</p>
-<p>For other applications like GIMP and the file manager, Flatpak seems to be the only realistic option as they do not have Apparmor profiles.</p>
-<p>I am trying to avoid malware/attackers getting access to certain files in my home folder, or becoming root. I know that no sandboxing can compare with VM isolation, but for me it’s important to prevent that the VMs do no keep getting infected as well. And running every suspicions file and webpage in a new VM would disrupt my workflow too much.</p>
-            <p><small>8 posts - 3 participants</small></p>
-            <p><a href="https://forums.kicksecure.com/t/sandboxing-what-are-the-best-options/1847">Read full topic</a></p>
-          ]]></description>
-          <link>https://forums.kicksecure.com/t/sandboxing-what-are-the-best-options/1847</link>
-          <pubDate>Tue, 15 Sep 2026 22:14:47 +0000</pubDate>
-          <discourse:topicPinned>No</discourse:topicPinned>
-          <discourse:topicClosed>No</discourse:topicClosed>
-          <discourse:topicArchived>No</discourse:topicArchived>
-          <guid isPermaLink="false">forums.kicksecure.com-topic-1847</guid>
-          <source url="https://forums.kicksecure.com/t/sandboxing-what-are-the-best-options/1847.rss">Sandboxing - what are the best options?</source>
         </item>
   </channel>
 </rss>

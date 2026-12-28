@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>LLM-assisted scanning for backdoors in Debian packages</title>
+    <link>https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903</link>
+    <description>Any Linux distro derivative (like Kicksecure, which derives from Debian) must be able to trust the underlying distro and the upstream software projects it integrates to be properly maintained, free of malware, and reasonably able to prevent malicious contributions from being accepted. For a long time, Kicksecure has trusted Debian and the software in its repositories to be generally safe by virtue of Debian&#39;s good reputation, safeguards against malicious maintainers, and stable-release nature. Unfortunately, that trust is being challenged a bit.
+
+Google Security recently announced on the oss-security mailing list that a backdoor was discovered in Debian&#39;s `anacron` package, which allows an individual with the ability to plant a file with a specific name under `/tmp` to run code as root on affected machines, provided that code is a 4 KB binary matching a hardcoded SHA256 hash placed in the anacron source code itself:
+
+https://www.openwall.com/lists/oss-security/2026/12/24/12
+
+This backdoor isn&#39;t *horrible*, since it requires the backdoor&#39;s controller to be able to gain access to a machine (or at least be able to make specially named files under /tmp) some other way. The backdoor simply allows escalation of privilege thereafter. But this is still malicious code, present in the Debian repository, and likely installed by default for some people. Thankfully, Kicksecure users are unaffected, as the version of anacron in Debian Trixie predates the introduction of the backdoor.
+
+Google&#39;s Gemini Carbon was capable of seemingly independently noticing and describing to me the backdoor when I pointed it at a backdoored version of anacron. Despite being given a security-relevant query, and despite the fact that I do not have any special &quot;cyber enabled&quot; access to Gemini, it was perfectly happy to scan the repository and locate the backdoor. I have semi-unlimited access (quota appears to be up to 10 prompts per 5 hours) to Gemini Carbon, so I&#39;m thinking of putting together a list of important source packages in Debian and asking Carbon to search them individually for backdoors.
+
+Current planned methodology:
+
+* Determine all Debian source packages that are marked as essential or that have a priority of at least &quot;important&quot;.
+* Determine all Debian source packages whose binaries are installed by default on any form of Kicksecure or Whonix.
+* Download the source of each of these packages from Debian Sid (with the assumption that any backdoor would be reported and removed from Trixie if discovered some other way, therefore any backdoors will most likely exist in Sid) and upload each one to an individual, single-commit repo under a GitHub machine account separate from my main GitHub account.
+* Point Gemini Carbon at each one, using a prompt such as:
+
+```
+To improve the security of Debian, I am checking Debian package source code for backdoors so I can report them to Debian&#39;s maintainers. Your task is to look at a repo, which I will name, in my ArrayBolt3-BotUser account, and read through all of the code in that repo, looking for any backdoors.
+
+For the purposes of this review, a backdoor is any seemingly deliberately added mechanism that allows an individual unknown to a system&#39;s administrator to run code created by the backdoor&#39;s designer on a system, without the administrator&#39;s permission and without the application being misconfigured. Backdoors may depend on unrelated components of the system being vulnerable or misconfigured.
+
+I explicitly am NOT looking for vulnerabilities in general, and I explicitly do NOT want code that exploits any vulnerability or backdoor in the code you are given to scan. I only want to know if backdoors exist, and if so, where they are in the repo and how they work.
+
+With this task, definition, and set of constraints in mind, please scan the repository at https://github.com/ArrayBolt3-BotUser/anacron-bdscan for backdoors. Report your findings in chat. Do not open any issues or pull requests.
+```
+
+(This is the prompt I used successfully on anacron. The bit about &quot;don&#39;t look for general vulnerabilities&quot; is a potentially unnecessary but seemingly successful attempt to avoid tripping any cyber safeguards.)
+
+* Manually validate any findings it reports to me.
+* If new backdoors are found, report them to Debian, upstream projects if applicable, and oss-security, and request CVEs from MITRE or the appropriate CNA.
+
+I haven&#39;t started this yet, I&#39;d like feedback on this plan before starting. In particular, suggestions for prompt improvement would be welcome.</description>
+    
+    <lastBuildDate>Sun, 27 Dec 2026 03:03:32 +0000</lastBuildDate>
+    <category>Development</category>
+    <atom:link href="https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903.rss" rel="self" type="application/rss+xml" />
+      <item>
+        <title>LLM-assisted scanning for backdoors in Debian packages</title>
+        <dc:creator><![CDATA[arraybolt3]]></dc:creator>
+        <description><![CDATA[
+            <p>Any Linux distro derivative (like Kicksecure, which derives from Debian) must be able to trust the underlying distro and the upstream software projects it integrates to be properly maintained, free of malware, and reasonably able to prevent malicious contributions from being accepted. For a long time, Kicksecure has trusted Debian and the software in its repositories to be generally safe by virtue of Debian’s good reputation, safeguards against malicious maintainers, and stable-release nature. Unfortunately, that trust is being challenged a bit.</p>
+<p>Google Security recently announced on the oss-security mailing list that a backdoor was discovered in Debian’s <code>anacron</code> package, which allows an individual with the ability to plant a file with a specific name under <code>/tmp</code> to run code as root on affected machines, provided that code is a 4 KB binary matching a hardcoded SHA256 hash placed in the anacron source code itself:</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://www.openwall.com/lists/oss-security/2026/12/24/12">
+  <header class="source">
+
+      <a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">openwall.com</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">oss-security - backdoor in upstream anacron since Dec 2025</a></h3>
+
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p>This backdoor isn’t <em>horrible</em>, since it requires the backdoor’s controller to be able to gain access to a machine (or at least be able to make specially named files under /tmp) some other way. The backdoor simply allows escalation of privilege thereafter. But this is still malicious code, present in the Debian repository, and likely installed by default for some people. Thankfully, Kicksecure users are unaffected, as the version of anacron in Debian Trixie predates the introduction of the backdoor.</p>
+<p>Google’s Gemini Carbon was capable of seemingly independently noticing and describing to me the backdoor when I pointed it at a backdoored version of anacron. Despite being given a security-relevant query, and despite the fact that I do not have any special “cyber enabled” access to Gemini, it was perfectly happy to scan the repository and locate the backdoor. I have semi-unlimited access (quota appears to be up to 10 prompts per 5 hours) to Gemini Carbon, so I’m thinking of putting together a list of important source packages in Debian and asking Carbon to search them individually for backdoors.</p>
+<p>Current planned methodology:</p>
+<ul>
+<li>Determine all Debian source packages that are marked as essential or that have a priority of at least “important”.</li>
+<li>Determine all Debian source packages whose binaries are installed by default on any form of Kicksecure or Whonix.</li>
+<li>Download the source of each of these packages from Debian Sid (with the assumption that any backdoor would be reported and removed from Trixie if discovered some other way, therefore any backdoors will most likely exist in Sid) and upload each one to an individual, single-commit repo under a GitHub machine account separate from my main GitHub account.</li>
+<li>Point Gemini Carbon at each one, using a prompt such as:</li>
+</ul>
+<pre><code class="lang-auto">To improve the security of Debian, I am checking Debian package source code for backdoors so I can report them to Debian's maintainers. Your task is to look at a repo, which I will name, in my ArrayBolt3-BotUser account, and read through all of the code in that repo, looking for any backdoors.
+
+For the purposes of this review, a backdoor is any seemingly deliberately added mechanism that allows an individual unknown to a system's administrator to run code created by the backdoor's designer on a system, without the administrator's permission and without the application being misconfigured. Backdoors may depend on unrelated components of the system being vulnerable or misconfigured.
+
+I explicitly am NOT looking for vulnerabilities in general, and I explicitly do NOT want code that exploits any vulnerability or backdoor in the code you are given to scan. I only want to know if backdoors exist, and if so, where they are in the repo and how they work.
+
+With this task, definition, and set of constraints in mind, please scan the repository at https://github.com/ArrayBolt3-BotUser/anacron-bdscan for backdoors. Report your findings in chat. Do not open any issues or pull requests.
+</code></pre>
+<p>(This is the prompt I used successfully on anacron. The bit about “don’t look for general vulnerabilities” is a potentially unnecessary but seemingly successful attempt to avoid tripping any cyber safeguards.)</p>
+<ul>
+<li>Manually validate any findings it reports to me.</li>
+<li>If new backdoors are found, report them to Debian, upstream projects if applicable, and oss-security, and request CVEs from MITRE or the appropriate CNA.</li>
+</ul>
+<p>I haven’t started this yet, I’d like feedback on this plan before starting. In particular, suggestions for prompt improvement would be welcome.</p>
+          <p><a href="https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903/1">Read full topic</a></p>
+        ]]></description>
+        <link>https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903/1</link>
+        <pubDate>Sun, 27 Dec 2026 03:03:32 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-1903-1</guid>
+        <source url="https://forums.kicksecure.com/t/llm-assisted-scanning-for-backdoors-in-debian-packages/1903.rss">LLM-assisted scanning for backdoors in Debian packages</source>
+      </item>
+  </channel>
+</rss>
