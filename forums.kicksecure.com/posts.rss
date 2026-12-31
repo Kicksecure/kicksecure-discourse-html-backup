@@ -5,6 +5,21 @@
     <link>https://forums.kicksecure.com</link>
     <description>Latest posts</description>
       <item>
+        <title>Trouble booting Kicksecure ISO on a USB drive (NVIDIA)</title>
+        <dc:creator><![CDATA[@vmvirstpk]]></dc:creator>
+        <description><![CDATA[ <p>I ended up installing Debian 13 minimal (netinst CD image) without installing any extra packages or GUI, added the CUDA repositories, and installed the proprietary NVIDIA drivers. Then I followed the Kicksecure documentation to morph and installed the GUI package with:</p>
+<pre data-code-wrap="bash"><code class="lang-bash">sudo apt install --no-install-recommends kicksecure-baremetal-gui-lxqt
+</code></pre>
+<p>The external display worked, but it showed black artifacts and was laggy. I added <code>WLR_RENDERER=vulkan</code> to <code>~/.config/labwc/environment</code>, then logged out and back in. That fixed the issue.</p>
+<p>Both the NVIDIA and CUDA drivers work correctly, as confirmed by nvidia-smi and tests with local AI models.</p>
+<p>tip: Use kanshi to configure display settings persistently, including resolution and refresh rate.</p>
+<p>I haven’t tested, but probably also works if with Debian’s nvidia-driver package, provided it supports your GPU. I used NVIDIA’s CUDA repository because I wanted CUDA. From a supply-chain perspective, using Debian’s repository avoids adding NVIDIA’s external APT repository, which may be preferable if its driver version works and meets your needs.</p>
+<p>Still, I’m uncomfortable having to trust NVIDIA so much. I’ll probably switch to Debian’s open NVIDIA driver. It’s still proprietary software, but getting it through Debian’s repository may reduce the risk of tampering by NVIDIA.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/trouble-booting-kicksecure-iso-on-a-usb-drive-nvidia/1894#post_5</link>
+        <pubDate>Wed, 30 Dec 2026 09:42:48 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5829</guid>
+      </item>
+      <item>
         <title>Quality of life improvements re: audio, physical keys, keyboard layout</title>
         <dc:creator><![CDATA[@osgood477308]]></dc:creator>
         <description><![CDATA[ <p>Thanks very much! I got it all working today (more than a week later than I thought I would).</p>
@@ -1061,30 +1076,6 @@ modifying the boot parameters according to the kicksecure troubleshooting wiki t
         <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887#post_3</link>
         <pubDate>Sun, 29 Nov 2026 20:29:57 +0000</pubDate>
         <guid isPermaLink="false">forums.kicksecure.com-post-5765</guid>
-      </item>
-      <item>
-        <title>Feature request: prevent fake third party signing key</title>
-        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
-        <description><![CDATA[ <p>And if said adversary performs this attack before you download Kicksecure, then what? Doesn’t that leave you stuck in the same situation as described?</p>
-<p>Qubes OS recommends getting around this problem <a href="https://doc.qubes-os.org/en/latest/project-security/verifying-signatures.html">like so</a>:</p>
-<blockquote>
-<ol>
-<li>Check the fingerprint on various websites (e.g., <a href="https://groups.google.com/g/qubes-devel/c/RqR9WPxICwg/m/kaQwknZPDHkJ">mailing lists</a>, <a href="https://forum.qubes-os.org/t/1441/9">discussion forums</a>, <a href="https://x.com/rootkovska/status/496976187491876864">social</a> <a href="https://www.reddit.com/r/Qubes/comments/5bme9n/fingerprint_verification/">media</a>, <a href="https://andrewdavidwong.com/fingerprints.txt">personal websites</a>).</li>
-<li>Check against PDFs, photographs, and videos in which the fingerprint appears (e.g., <a href="https://hyperelliptic.org/PSC/slides/psc2015_qubesos.pdf">slides from a talk</a>, on a <a href="https://x.com/legind/status/813847907858337793/photo/2">T-shirt</a>, or in the <a href="https://youtu.be/S0TVw7U3MkE?t=2563">recording of a presentation</a>).</li>
-<li>Ask people to post the fingerprint on various mailing lists, forums, and chat rooms.</li>
-<li>Download old Qubes ISOs from different sources and check the included Qubes Master Signing Key.</li>
-<li>Repeat the above over Tor.</li>
-<li>Repeat the above over various VPNs and proxy servers.</li>
-<li>Repeat the above on different networks (work, school, internet cafe, etc.).</li>
-<li>Text, email, call, video chat, snail mail, or meet up with people you know to confirm the fingerprint.</li>
-<li>Repeat the above from different computers and devices.</li>
-</ol>
-</blockquote>
-<p>How far you take this depends on your level of paranoia and what you have access to. You have to bootstrap trust in a key somehow, and there isn’t an absolutely perfect way of doing this other than going to someone you know has the key in person and asking them for it, so strength in independent sources corroborating each other is probably the best you can do.</p>
-<p>If you’re an extremely high profile target who is up against an adversary who can forge HTTPS certs, intercept all web traffic across all connections you use, modify all encoded forms of a PGP key fingerprint (including “in a JPG of a t-shirt with the key printed on it”) on the fly as you load web pages, and either defeat Tor, prevent you from connecting to Tor, or infect your Tor client as you try to connect, and this adversary targets you before you get something like Qubes installed, I’m sorry to say the adversary is probably going to win. (Such an adversary is probably going to win even if you get Qubes installed first since they can almost certainly ask a powerful not-publicly-known LLM to find them some zero-days that they can throw at you too.)</p> ]]></description>
-        <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887#post_2</link>
-        <pubDate>Sun, 29 Nov 2026 16:16:47 +0000</pubDate>
-        <guid isPermaLink="false">forums.kicksecure.com-post-5764</guid>
       </item>
   </channel>
 </rss>
