@@ -5,9 +5,100 @@
     <link>https://forums.kicksecure.com/t/iso-development/371</link>
     <description>Where is the repo where is the progress? Where do I contribute and where do I see?</description>
     
-    <lastBuildDate>Mon, 05 Jan 2026 09:19:27 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 15:32:30 +0000</lastBuildDate>
     <category>Development</category>
     <atom:link href="https://forums.kicksecure.com/t/iso-development/371.rss" rel="self" type="application/rss+xml" />
+      <item>
+        <title>ISO - Development</title>
+        <dc:creator><![CDATA[assisted-by-ai]]></dc:creator>
+        <description><![CDATA[
+            <aside class="onebox githubissue" data-onebox-src="https://github.com/Kicksecure/live-config-dist/issues/7">
+  <header class="source">
+
+      <a href="https://github.com/Kicksecure/live-config-dist/issues/7" target="_blank" rel="noopener">github.com/Kicksecure/live-config-dist</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="github-row">
+  <div class="github-icon-container" title="Issue" data-github-private-repo="false">
+	  <svg width="60" height="60" class="github-icon" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg>
+  </div>
+
+  <div class="github-info-container">
+    <h4>
+      <a href="https://github.com/Kicksecure/live-config-dist/issues/7" target="_blank" rel="noopener">fixkblayout-part1 writes through a link on an unformatted target partition</a>
+    </h4>
+
+    <div class="github-info">
+      <div class="date">
+        opened <span class="discourse-local-date" data-format="ll" data-date="2027-01-01" data-time="15:32:29" data-timezone="UTC">03:32PM - 01 Jan 27 UTC</span>
+      </div>
+
+
+      <div class="user">
+        <a href="https://github.com/assisted-by-ai" target="_blank" rel="noopener">
+          <img alt="" src="https://avatars.githubusercontent.com/u/228987186?v=4" class="onebox-avatar-inline" width="20" height="20">
+          assisted-by-ai
+        </a>
+      </div>
+    </div>
+
+    <div class="labels">
+    </div>
+  </div>
+</div>
+
+  <div class="github-row">
+    <p class="github-body-container">**Bug**
+
+Low severity. This is a robustness problem, not a privilege escalation.<span class="show-more-container"><a href="" rel="noopener" class="show-more">…</a></span><span class="excerpt hidden">
+
+Affects the branch `arraybolt3/trixie`, commit `fd0458e`. Not in Kicksecure `master`.
+
+[`fixkblayout-part1`](https://github.com/ArrayBolt3/live-config-dist/blob/fd0458e5e12ee83adb80ec52f6196986062cc01c/usr/libexec/live-config-dist/fixkblayout-part1#L20) runs as root in the live system, outside the chroot. It writes the keyboard layout with `&gt; "$1/fixkblayout.live-config-dist"`. If the target partition already has a symbolic link of that name, the shell follows it. An absolute link then points into the live system, and the file there is overwritten with the three layout lines.
+
+This needs manual partitioning with an existing root partition that is kept, not formatted. Calamares 3.3.14 [only requires that a partition has the mount point `/`](https://github.com/calamares/calamares/blob/v3.3.14/src/modules/partition/core/PartitionCoreModule.cpp#L790-L793), and [its rsync call](https://github.com/calamares/calamares/blob/v3.3.14/src/modules/unpackfs/main.py#L181) has no `--delete`, so the old link stays.
+
+Who can create such a link can already leave other files on that partition, for example a systemd unit, and those stay in the installed system too. So the link gives an attacker little extra.
+
+**Reproduce**
+
+Tested with the script of that commit, a stub for `setxkbmap`, and the rsync options of Calamares. Not tested with a full installation.
+
+1. In a directory `target`, create the link: `ln -s /path/to/live-file target/fixkblayout.live-config-dist`
+2. Copy any other directory over it: `rsync -aHAXSr image/ target`. The link is still there.
+3. Run `fixkblayout-part1 target`.
+4. `/path/to/live-file` now contains the keyboard layout.
+
+**Fix**
+
+`install` replaces the link with a new file:
+
+```
+printf '%s\n' "${kb_layout}" "${kb_variant}" "${kb_options}" \
+   | install --no-target-directory --mode=0644 -- /dev/stdin "$1/fixkblayout.live-config-dist"
+```
+
+Done in https://github.com/org-ai-assisted/live-config-dist/pull/3</span></p>
+  </div>
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+          <p><a href="https://forums.kicksecure.com/t/iso-development/371/15">Read full topic</a></p>
+        ]]></description>
+        <link>https://forums.kicksecure.com/t/iso-development/371/15</link>
+        <pubDate>Fri, 01 Jan 2027 15:32:30 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-371-15</guid>
+        <source url="https://forums.kicksecure.com/t/iso-development/371.rss">ISO - Development</source>
+      </item>
       <item>
         <title>ISO - Development</title>
         <dc:creator><![CDATA[Patrick]]></dc:creator>

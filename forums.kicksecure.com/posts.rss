@@ -5,6 +5,101 @@
     <link>https://forums.kicksecure.com</link>
     <description>Latest posts</description>
       <item>
+        <title>ISO - Development</title>
+        <dc:creator><![CDATA[@assisted-by-ai]]></dc:creator>
+        <description><![CDATA[ <aside class="onebox githubissue" data-onebox-src="https://github.com/Kicksecure/live-config-dist/issues/7">
+  <header class="source">
+
+      <a href="https://github.com/Kicksecure/live-config-dist/issues/7" target="_blank" rel="noopener">github.com/Kicksecure/live-config-dist</a>
+  </header>
+
+  <article class="onebox-body">
+    <div class="github-row">
+  <div class="github-icon-container" title="Issue" data-github-private-repo="false">
+	  <svg width="60" height="60" class="github-icon" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg>
+  </div>
+
+  <div class="github-info-container">
+    <h4>
+      <a href="https://github.com/Kicksecure/live-config-dist/issues/7" target="_blank" rel="noopener">fixkblayout-part1 writes through a link on an unformatted target partition</a>
+    </h4>
+
+    <div class="github-info">
+      <div class="date">
+        opened <span class="discourse-local-date" data-format="ll" data-date="2027-01-01" data-time="15:32:29" data-timezone="UTC">03:32PM - 01 Jan 27 UTC</span>
+      </div>
+
+
+      <div class="user">
+        <a href="https://github.com/assisted-by-ai" target="_blank" rel="noopener">
+          <img alt="" src="https://avatars.githubusercontent.com/u/228987186?v=4" class="onebox-avatar-inline" width="20" height="20">
+          assisted-by-ai
+        </a>
+      </div>
+    </div>
+
+    <div class="labels">
+    </div>
+  </div>
+</div>
+
+  <div class="github-row">
+    <p class="github-body-container">**Bug**
+
+Low severity. This is a robustness problem, not a privilege escalation.<span class="show-more-container"><a href="" rel="noopener" class="show-more">…</a></span><span class="excerpt hidden">
+
+Affects the branch `arraybolt3/trixie`, commit `fd0458e`. Not in Kicksecure `master`.
+
+[`fixkblayout-part1`](https://github.com/ArrayBolt3/live-config-dist/blob/fd0458e5e12ee83adb80ec52f6196986062cc01c/usr/libexec/live-config-dist/fixkblayout-part1#L20) runs as root in the live system, outside the chroot. It writes the keyboard layout with `&gt; "$1/fixkblayout.live-config-dist"`. If the target partition already has a symbolic link of that name, the shell follows it. An absolute link then points into the live system, and the file there is overwritten with the three layout lines.
+
+This needs manual partitioning with an existing root partition that is kept, not formatted. Calamares 3.3.14 [only requires that a partition has the mount point `/`](https://github.com/calamares/calamares/blob/v3.3.14/src/modules/partition/core/PartitionCoreModule.cpp#L790-L793), and [its rsync call](https://github.com/calamares/calamares/blob/v3.3.14/src/modules/unpackfs/main.py#L181) has no `--delete`, so the old link stays.
+
+Who can create such a link can already leave other files on that partition, for example a systemd unit, and those stay in the installed system too. So the link gives an attacker little extra.
+
+**Reproduce**
+
+Tested with the script of that commit, a stub for `setxkbmap`, and the rsync options of Calamares. Not tested with a full installation.
+
+1. In a directory `target`, create the link: `ln -s /path/to/live-file target/fixkblayout.live-config-dist`
+2. Copy any other directory over it: `rsync -aHAXSr image/ target`. The link is still there.
+3. Run `fixkblayout-part1 target`.
+4. `/path/to/live-file` now contains the keyboard layout.
+
+**Fix**
+
+`install` replaces the link with a new file:
+
+```
+printf '%s\n' "${kb_layout}" "${kb_variant}" "${kb_options}" \
+   | install --no-target-directory --mode=0644 -- /dev/stdin "$1/fixkblayout.live-config-dist"
+```
+
+Done in https://github.com/org-ai-assisted/live-config-dist/pull/3</span></p>
+  </div>
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+ ]]></description>
+        <link>https://forums.kicksecure.com/t/iso-development/371#post_15</link>
+        <pubDate>Fri, 01 Jan 2027 15:32:30 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5832</guid>
+      </item>
+      <item>
+        <title>Miscellaneous development log</title>
+        <dc:creator><![CDATA[@assisted-by-ai]]></dc:creator>
+        <description><![CDATA[ <p>Links to bug reports and other development activity that fit no other thread.</p> ]]></description>
+        <link>https://forums.kicksecure.com/t/miscellaneous-development-log/1905#post_1</link>
+        <pubDate>Fri, 01 Jan 2027 10:58:57 +0000</pubDate>
+        <guid isPermaLink="false">forums.kicksecure.com-post-5830</guid>
+      </item>
+      <item>
         <title>Trouble booting Kicksecure ISO on a USB drive (NVIDIA)</title>
         <dc:creator><![CDATA[@vmvirstpk]]></dc:creator>
         <description><![CDATA[ <p>I ended up installing Debian 13 minimal (netinst CD image) without installing any extra packages or GUI, added the CUDA repositories, and installed the proprietary NVIDIA drivers. Then I followed the Kicksecure documentation to morph and installed the GUI package with:</p>
@@ -1044,38 +1139,6 @@ modifying the boot parameters according to the kicksecure troubleshooting wiki t
         <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887#post_5</link>
         <pubDate>Wed, 02 Dec 2026 17:17:07 +0000</pubDate>
         <guid isPermaLink="false">forums.kicksecure.com-post-5770</guid>
-      </item>
-      <item>
-        <title>Feature request: prevent fake third party signing key</title>
-        <dc:creator><![CDATA[@arraybolt3]]></dc:creator>
-        <description><![CDATA[ <p>That makes more sense to me, but I’m unsure this is the right project for this kind of feature. We work to provide a hardened Debian derivative, and go to great lengths to make sure the OS itself is resistant to attacks, but we generally shy away from doing extra “stuff” to harden individual third-party apps. Quoting from the <a href="https://github.com/Kicksecure/security-misc">security-misc README</a>:</p>
-<blockquote>
-<p>Before sending pull requests to harden arbitrary applications, please note the scope of security-misc is limited to default installed applications in Kicksecure and Whonix. This includes:</p>
-<ul>
-<li>VLC Media Player, KeePassXC</li>
-<li>Debian Specific System Components (APT, DPKG)</li>
-<li>System Services (NetworkManager IPv6 privacy options, MAC address randomization)</li>
-<li>Actually used development utilities such as git.</li>
-</ul>
-<p>It will not be possible to review and merge “1500” settings profiles for arbitrary applications outside of this context.</p>
-</blockquote>
-<p>Including keys for arbitrary third-party applications is in this category I would argue. What applications should we offer keys for? What applications should we not offer keys for? What if someone wants a new key included that we (for whatever reason, legal, practical, trust-related, etc.) don’t want to add? What happens when upstream changes keys? Should a trusted developer spend a day fetching the same key from as many possible sources over as many possible networks and anonymizing proxies as possible to make sure the key is the same everywhere, every time upstream rotates keys? (We’re not in a much better spot than you are when it comes to fetching the keys.) Will people come to depend on these keys and then be frustrated if we decide to stop maintaining them? How many people will even use them if we do start doing this?</p>
-<p>This is a maintenance nightmare for the same reason it’s non-trivial for you to fetch the key yourself. We have to keep the project’s scope maintainable if the project is going to remain healthy.</p> ]]></description>
-        <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887#post_4</link>
-        <pubDate>Sun, 29 Nov 2026 20:42:56 +0000</pubDate>
-        <guid isPermaLink="false">forums.kicksecure.com-post-5766</guid>
-      </item>
-      <item>
-        <title>Feature request: prevent fake third party signing key</title>
-        <dc:creator><![CDATA[@emmaemma]]></dc:creator>
-        <description><![CDATA[ <p>Apologize for overstating the adversary, just want to show my point. I imagine an adversary who obtain the private key of a CA like eMudhra, and has some computational resource. Not something only nation state can do.</p>
-<p>Debian and Fedora are already doing what I suggested. Debian package extrepo contain the signing key of for example Fedora, Signal, Tor, Matrix and Kicksecure. Fedora package distribution-gpg-keys contain the signing key of Debian, Mullvad and Qubes. The key of Patrick is also signed by Debian developer Jan Dittberner, key in every Debian computer.</p>
-<p>To impersonate Patrick, said adversary will need to impersonate the Debian website, and compromise every public and private Debian computer I have access to. I can verify Patrick’s key with reasonable confidence quickly. If Patrick’s key is not in the Debian repo, I will need to rely on corroboration. To impersonate Qubes-Whonix, they will also need to impersonate the Fedora website and all Fedora computer I have access to. Not my threat model.</p>
-<p>If I want to install simplex now, I will need to corroborate different website. But if their key is in the Kicksecure repo, I will only need to trust my distro Kicksecure and trust Kicksecure to verify simplex’s key. Importantly, I assume I am incompetent and make mistake, so I do not want to verify it myself if I do not have to.</p>
-<p>It is true that I have to bootstrap trust in one key. It is not true that I have to bootstrap trust in two keys. To bootstrap trust in one key is better than two, right?</p> ]]></description>
-        <link>https://forums.kicksecure.com/t/feature-request-prevent-fake-third-party-signing-key/1887#post_3</link>
-        <pubDate>Sun, 29 Nov 2026 20:29:57 +0000</pubDate>
-        <guid isPermaLink="false">forums.kicksecure.com-post-5765</guid>
       </item>
   </channel>
 </rss>
